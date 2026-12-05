@@ -1,0 +1,2089 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta http-equiv="content-type" content="text/html; charset=UTF-8">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Weather Impact on Flight Delays — CS414 Technical Report</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com/">
+  <link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin="">
+  <link href="Weather%20Impact%20on%20Flight%20Delays%20%E2%80%94%20CS414%20Technical%20Report_files/css2_l1CI.css" rel="stylesheet">
+  <style>
+    :root {
+      --navy-950: #071930;
+      --navy-900: #0B2545;
+      --navy-800: #13315C;
+      --blue-700: #1D4E89;
+      --blue-600: #2563EB;
+      --blue-100: #DBEAFE;
+      --blue-50: #EFF6FF;
+      --teal-600: #0D9488;
+      --teal-50: #F0FDFA;
+      --amber-600: #D97706;
+      --amber-500: #F59E0B;
+      --amber-50: #FFFBEB;
+      --coral-600: #D95D39;
+      --crimson-600: #C83E3B;
+      --slate-900: #0F172A;
+      --slate-800: #1E293B;
+      --slate-700: #334155;
+      --slate-600: #475569;
+      --slate-500: #64748B;
+      --slate-400: #94A3B8;
+      --slate-300: #CBD5E1;
+      --slate-200: #E2E8F0;
+      --slate-100: #F1F5F9;
+      --slate-50: #F8FAFC;
+      --white: #FFFFFF;
+      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
+      --shadow-md: 0 4px 16px rgba(15, 23, 42, 0.07);
+      --shadow-lg: 0 12px 32px rgba(11, 37, 69, 0.10);
+      --radius-sm: 6px;
+      --radius-md: 10px;
+      --radius-lg: 16px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background-color: var(--slate-100);
+      color: var(--slate-800);
+      line-height: 1.68;
+      font-size: 15px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Top Utility Bar (Hidden when printing) */
+    .utility-bar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(11, 37, 69, 0.96);
+      backdrop-filter: blur(8px);
+      color: var(--white);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+      padding: 10px 24px;
+    }
+
+    .utility-inner {
+      max-width: 980px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .utility-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+    }
+
+    .utility-badge {
+      background: var(--coral-600);
+      color: var(--white);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      letter-spacing: 0.05em;
+    }
+
+    .utility-nav {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .utility-nav a {
+      color: var(--slate-300);
+      text-decoration: none;
+      font-size: 12.5px;
+      font-weight: 500;
+      transition: color 0.15s;
+    }
+
+    .utility-nav a:hover {
+      color: var(--white);
+    }
+
+    .btn-print {
+      background: var(--white);
+      color: var(--navy-900);
+      border: none;
+      padding: 6px 14px;
+      border-radius: 6px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: background 0.15s, transform 0.1s;
+    }
+
+    .btn-print:hover {
+      background: var(--blue-50);
+    }
+
+    /* Main Paper Container */
+    .report-wrapper {
+      max-width: 980px;
+      margin: 28px auto 56px;
+      background: var(--white);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-lg);
+      overflow: hidden;
+      border: 1px solid var(--slate-200);
+    }
+
+    /* Cover Header */
+    .cover-header {
+      background: linear-gradient(135deg, var(--navy-950) 0%, var(--navy-900) 55%, var(--blue-700) 100%);
+      color: var(--white);
+      padding: 48px 52px 44px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .cover-header::before {
+      content: "";
+      position: absolute;
+      top: -60px;
+      right: -60px;
+      width: 340px;
+      height: 340px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255,255,255,0.08) 0%, rgba(255,255,255,0) 70%);
+      pointer-events: none;
+    }
+
+    .cover-header::after {
+      content: "";
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 5px;
+      background: linear-gradient(90deg, var(--coral-600), var(--amber-500), var(--teal-600));
+    }
+
+    .institution-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      padding: 5px 14px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin-bottom: 20px;
+      color: #E2E8F0;
+    }
+
+    .cover-title {
+      font-size: 34px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.18;
+      margin-bottom: 10px;
+      color: var(--white);
+    }
+
+    .cover-subtitle {
+      font-family: 'Merriweather', Georgia, serif;
+      font-size: 17px;
+      font-weight: 400;
+      color: #CBD5E1;
+      margin-bottom: 30px;
+    }
+
+    .meta-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      background: rgba(7, 25, 48, 0.45);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: var(--radius-md);
+      padding: 18px 20px;
+      margin-bottom: 20px;
+    }
+
+    .meta-item {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .meta-label {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: #94A3B8;
+      font-weight: 600;
+    }
+
+    .meta-value {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--white);
+    }
+
+    .team-cover-card {
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: var(--radius-md);
+      padding: 16px 20px;
+    }
+
+    .team-cover-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+      padding-bottom: 8px;
+    }
+
+    .team-cover-title {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: #FBBF24;
+    }
+
+    .team-cover-note {
+      font-size: 11.5px;
+      color: #CBD5E1;
+    }
+
+    .team-roster-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px 20px;
+    }
+
+    .team-roster-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 13px;
+      color: #F8FAFC;
+    }
+
+    .roster-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.16);
+      font-size: 11px;
+      font-weight: 700;
+      color: #FBBF24;
+      flex-shrink: 0;
+    }
+
+    /* Main Content Padding */
+    .report-body {
+      padding: 40px 52px 56px;
+    }
+
+    /* Table of Contents Strip */
+    .toc-box {
+      background: var(--slate-50);
+      border: 1px solid var(--slate-200);
+      border-radius: var(--radius-md);
+      padding: 18px 22px;
+      margin-bottom: 32px;
+    }
+
+    .toc-title {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--slate-500);
+      margin-bottom: 10px;
+    }
+
+    .toc-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px 18px;
+    }
+
+    .toc-link {
+      text-decoration: none;
+      color: var(--navy-800);
+      font-size: 13px;
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      padding: 3px 0;
+      transition: color 0.15s;
+    }
+
+    .toc-link:hover {
+      color: var(--blue-600);
+    }
+
+    .toc-num {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--blue-700);
+      background: var(--blue-100);
+      padding: 1px 6px;
+      border-radius: 4px;
+    }
+
+    /* Abstract Card */
+    .abstract-card {
+      background: linear-gradient(to bottom right, var(--blue-50), var(--slate-50));
+      border: 1px solid var(--blue-100);
+      border-left: 5px solid var(--blue-700);
+      border-radius: var(--radius-md);
+      padding: 26px 28px;
+      margin-bottom: 24px;
+    }
+
+    .abstract-label {
+      font-size: 13px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--navy-900);
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .abstract-card p {
+      margin-bottom: 12px;
+      color: var(--slate-700);
+      font-size: 14.5px;
+    }
+
+    .abstract-card p:last-of-type {
+      margin-bottom: 14px;
+    }
+
+    .keywords-row {
+      padding-top: 12px;
+      border-top: 1px dashed var(--slate-300);
+      font-size: 13.5px;
+      color: var(--slate-700);
+    }
+
+    .keywords-row strong {
+      color: var(--navy-900);
+    }
+
+    /* Key Metrics Highlight Strip */
+    .kpi-strip {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      margin-bottom: 38px;
+    }
+
+    .kpi-card {
+      background: var(--white);
+      border: 1px solid var(--slate-200);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      box-shadow: var(--shadow-sm);
+      border-top: 3px solid var(--blue-700);
+    }
+
+    .kpi-card.accent-coral {
+      border-top-color: var(--coral-600);
+    }
+
+    .kpi-card.accent-teal {
+      border-top-color: var(--teal-600);
+    }
+
+    .kpi-card.accent-amber {
+      border-top-color: var(--amber-500);
+    }
+
+    .kpi-number {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--navy-900);
+      line-height: 1.2;
+      margin-bottom: 4px;
+    }
+
+    .kpi-desc {
+      font-size: 12px;
+      color: var(--slate-500);
+      font-weight: 500;
+    }
+
+    /* Section Headings */
+    section {
+      margin-bottom: 38px;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      border-bottom: 2px solid var(--slate-200);
+      padding-bottom: 10px;
+      margin-bottom: 18px;
+    }
+
+    .section-num {
+      background: var(--navy-900);
+      color: var(--white);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 6px;
+      letter-spacing: 0.04em;
+    }
+
+    h2 {
+      font-size: 21px;
+      font-weight: 700;
+      color: var(--navy-900);
+      letter-spacing: -0.01em;
+    }
+
+    h3 {
+      font-size: 16.5px;
+      font-weight: 700;
+      color: var(--navy-800);
+      margin: 22px 0 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    h3::before {
+      content: "";
+      display: inline-block;
+      width: 4px;
+      height: 16px;
+      background: var(--coral-600);
+      border-radius: 2px;
+    }
+
+    p {
+      margin-bottom: 13px;
+      color: var(--slate-700);
+    }
+
+    /* Lists */
+    ol.styled-list, ul.styled-list {
+      margin: 10px 0 18px 22px;
+      color: var(--slate-700);
+    }
+
+    ol.styled-list li, ul.styled-list li {
+      margin-bottom: 8px;
+      padding-left: 4px;
+    }
+
+    ol.styled-list li::marker {
+      font-weight: 700;
+      color: var(--blue-700);
+    }
+
+    ul.styled-list li::marker {
+      color: var(--coral-600);
+    }
+
+    /* Callout Boxes */
+    .callout {
+      border-radius: var(--radius-md);
+      padding: 16px 20px;
+      margin: 16px 0 20px;
+      border: 1px solid;
+      break-inside: avoid;
+    }
+
+    .callout-title {
+      font-size: 12.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .callout p {
+      margin-bottom: 0;
+      font-size: 14.5px;
+    }
+
+    .callout-research {
+      background: var(--blue-50);
+      border-color: #BFDBFE;
+      border-left: 5px solid var(--blue-700);
+    }
+    .callout-research .callout-title {
+      color: var(--blue-700);
+    }
+    .callout-research p {
+      font-weight: 600;
+      color: var(--navy-900);
+    }
+
+    .callout-success {
+      background: var(--teal-50);
+      border-color: #99F6E4;
+      border-left: 5px solid var(--teal-600);
+    }
+    .callout-success .callout-title {
+      color: #0F766E;
+    }
+
+    .callout-info {
+      background: var(--slate-50);
+      border-color: var(--slate-300);
+      border-left: 5px solid var(--slate-600);
+    }
+    .callout-info .callout-title {
+      color: var(--slate-800);
+    }
+
+    .callout-warning {
+      background: var(--amber-50);
+      border-color: #FDE68A;
+      border-left: 5px solid var(--amber-600);
+    }
+    .callout-warning .callout-title {
+      color: #B45309;
+    }
+
+    /* Data Source Cards */
+    .source-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin: 12px 0 18px;
+    }
+
+    .source-card {
+      background: var(--slate-50);
+      border: 1px solid var(--slate-200);
+      border-radius: var(--radius-md);
+      padding: 18px 20px;
+      break-inside: avoid;
+    }
+
+    .source-badge {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 2px 8px;
+      border-radius: 4px;
+      background: var(--navy-900);
+      color: var(--white);
+      margin-bottom: 8px;
+    }
+
+    .source-card p {
+      font-size: 14px;
+      margin-bottom: 0;
+    }
+
+    /* Tables */
+    .table-container {
+      margin: 16px 0 22px;
+      border: 1px solid var(--slate-200);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      break-inside: avoid;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.8px;
+    }
+
+    thead {
+      background: var(--navy-900);
+      color: var(--white);
+    }
+
+    th {
+      text-align: left;
+      padding: 11px 15px;
+      font-weight: 600;
+      font-size: 12.5px;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+    }
+
+    td {
+      padding: 10px 15px;
+      border-bottom: 1px solid var(--slate-200);
+      color: var(--slate-700);
+      vertical-align: top;
+    }
+
+    tbody tr:nth-child(even) {
+      background-color: var(--slate-50);
+    }
+
+    tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    tbody tr.row-highlight {
+      background-color: var(--blue-50);
+      font-weight: 600;
+    }
+
+    .num-col {
+      text-align: right;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 13px;
+    }
+
+    th.num-col {
+      text-align: right;
+    }
+
+    code.var-tag {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12.5px;
+      background: var(--slate-100);
+      border: 1px solid var(--slate-200);
+      color: var(--navy-800);
+      padding: 2px 6px;
+      border-radius: 4px;
+    }
+
+    /* Figures & Redesigned Charts */
+    .figure-card {
+      background: var(--white);
+      border: 1px solid var(--slate-200);
+      border-radius: var(--radius-md);
+      padding: 20px 22px 16px;
+      margin: 20px 0 24px;
+      box-shadow: var(--shadow-sm);
+      break-inside: avoid;
+    }
+
+    .figure-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--slate-100);
+    }
+
+    .figure-chart-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--navy-900);
+    }
+
+    .figure-pill {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--blue-700);
+      background: var(--blue-50);
+      border: 1px solid var(--blue-100);
+      padding: 2px 9px;
+      border-radius: 999px;
+    }
+
+    .figure-svg-wrap {
+      width: 100%;
+      overflow-x: auto;
+    }
+
+    .figure-svg-wrap svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .figure-caption {
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px dashed var(--slate-200);
+      font-size: 13px;
+      color: var(--slate-600);
+    }
+
+    .figure-caption strong {
+      color: var(--navy-900);
+    }
+
+    /* References List */
+    .ref-list {
+      list-style: none;
+      margin: 12px 0 20px;
+    }
+
+    .ref-list li {
+      position: relative;
+      padding-left: 38px;
+      margin-bottom: 10px;
+      font-size: 13.5px;
+      color: var(--slate-700);
+      word-break: break-word;
+    }
+
+    .ref-num {
+      position: absolute;
+      left: 0;
+      top: 1px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--blue-700);
+      background: var(--blue-50);
+      padding: 1px 6px;
+      border-radius: 4px;
+    }
+
+    .ref-list a {
+      color: var(--blue-700);
+      text-decoration: none;
+    }
+
+    .ref-list a:hover {
+      text-decoration: underline;
+    }
+
+    /* Footer */
+    .report-footer {
+      background: var(--slate-50);
+      border-top: 1px solid var(--slate-200);
+      padding: 18px 52px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12.5px;
+      color: var(--slate-500);
+    }
+
+    /* Responsive */
+    @media (max-width: 780px) {
+      .cover-header, .report-body, .report-footer {
+        padding-left: 22px;
+        padding-right: 22px;
+      }
+      .meta-grid, .team-roster-grid, .toc-grid, .kpi-strip, .source-grid {
+        grid-template-columns: 1fr;
+      }
+      .cover-title {
+        font-size: 26px;
+      }
+    }
+
+    /* Print Styling */
+    @media print {
+      body {
+        background: var(--white);
+        font-size: 12.5px;
+      }
+      .utility-bar {
+        display: none !important;
+      }
+      .report-wrapper {
+        margin: 0;
+        box-shadow: none;
+        border: none;
+        border-radius: 0;
+        max-width: 100%;
+      }
+      .cover-header {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+        padding: 32px 36px;
+      }
+      .report-body {
+        padding: 24px 36px;
+      }
+      .callout, .table-container, .figure-card, .source-card, .abstract-card {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Navigation & Print Toolbar -->
+  <div class="utility-bar">
+    <div class="utility-inner">
+      <div class="utility-brand">
+        <span class="utility-badge">CS414</span>
+        <span>Tanta University • Data Science Report</span>
+      </div>
+      <nav class="utility-nav">
+        <a href="#abstract">Abstract</a>
+        <a href="#sec1">1. Intro</a>
+        <a href="#sec2">2. Scope</a>
+        <a href="#sec3">3. Prep</a>
+        <a href="#sec4">4. Results</a>
+        <a href="#sec5">5. Airports &amp; Hours</a>
+        <a href="#sec6">6. Weather Cat.</a>
+        <a href="#sec7">7. Variables</a>
+        <a href="#sec8">8. Discussion</a>
+        <a href="#sec9">9. Ethics &amp; Team</a>
+        <button class="btn-print" onclick="window.print()">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 6 2 18 2 18 9"></polyline><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path><rect x="6" y="14" width="12" height="8"></rect></svg>
+          Print / Save PDF
+        </button>
+      </nav>
+    </div>
+  </div>
+
+  <!-- Main Report Document -->
+  <div class="report-wrapper">
+
+    <!-- Cover Header -->
+    <header class="cover-header">
+      <div class="institution-tag">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M22 10v6M2 10l10-5 10 5-10 5z"></path><path d="M6 12v5c3 3 9 3 12 0v-5"></path></svg>
+        Tanta University • CS414 - Introduction to Data Science
+      </div>
+      <h1 class="cover-title">WEATHER IMPACT ON FLIGHT DELAYS</h1>
+      <p class="cover-subtitle">A study of departure delays at seven US airports</p>
+
+      <div class="meta-grid">
+        <div class="meta-item">
+          <span class="meta-label">Course</span>
+          <span class="meta-value">CS414 - Introduction to Data Science</span>
+        </div>
+        <div class="meta-item">
+          <span class="meta-label">Institution</span>
+          <span class="meta-value">Tanta University</span>
+        </div>
+        <div class="meta-item">
+          <span class="meta-label">Academic Year</span>
+          <span class="meta-value">2026-2027</span>
+        </div>
+        <div class="meta-item">
+          <span class="meta-label">Study Period</span>
+          <span class="meta-value">January 1 - February 29, 2024</span>
+        </div>
+        <div class="meta-item">
+          <span class="meta-label">Instructor</span>
+          <span class="meta-value">[Add instructor name]</span>
+        </div>
+        <div class="meta-item">
+          <span class="meta-label">Data Sources</span>
+          <span class="meta-value">BTS Flight Records &amp; Open-Meteo</span>
+        </div>
+      </div>
+
+      <div class="team-cover-card">
+        <div class="team-cover-header">
+          <span class="team-cover-title">Student Name(s) — Project Team</span>
+          <span class="team-cover-note">Prepared using BTS flight records and Open-Meteo historical weather data</span>
+        </div>
+        <div class="team-roster-grid">
+          <div class="team-roster-item"><span class="roster-num">1</span> Ibrahim Samir Ali Elmansoury</div>
+          <div class="team-roster-item"><span class="roster-num">2</span> Ahmed Adel El-Sayed Hassan El-Ghayati</div>
+          <div class="team-roster-item"><span class="roster-num">3</span> Hassan Hamed Hassan Rashed</div>
+          <div class="team-roster-item"><span class="roster-num">4</span> Loay Shaaban Ibrahim El-Afifi Abou-Youssef</div>
+          <div class="team-roster-item"><span class="roster-num">5</span> Mohamed Ahmed Mohamed Ibrahim Fathy</div>
+          <div class="team-roster-item"><span class="roster-num">6</span> Mostafa Reda El-Laithy El-Mashad</div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Report Content Body -->
+    <main class="report-body">
+
+      <!-- Table of Contents -->
+      <nav class="toc-box" aria-label="Report Contents">
+        <div class="toc-title">Report Contents</div>
+        <div class="toc-grid">
+          <a class="toc-link" href="#abstract"><span class="toc-num">00</span> Abstract &amp; Keywords</a>
+          <a class="toc-link" href="#sec1"><span class="toc-num">01</span> Introduction</a>
+          <a class="toc-link" href="#sec2"><span class="toc-num">02</span> Study Scope &amp; Data Sources</a>
+          <a class="toc-link" href="#sec3"><span class="toc-num">03</span> Data Preparation &amp; Integration</a>
+          <a class="toc-link" href="#sec4"><span class="toc-num">04</span> Results: Flight Delay Patterns</a>
+          <a class="toc-link" href="#sec5"><span class="toc-num">05</span> Delay Rates by Airport &amp; Hour</a>
+          <a class="toc-link" href="#sec6"><span class="toc-num">06</span> Flight Delays by Weather Category</a>
+          <a class="toc-link" href="#sec7"><span class="toc-num">07</span> Numerical Weather Variables</a>
+          <a class="toc-link" href="#sec8"><span class="toc-num">08</span> Discussion &amp; Conclusion</a>
+          <a class="toc-link" href="#sec9"><span class="toc-num">09</span> Data Ethics, Sources &amp; Team</a>
+        </div>
+      </nav>
+
+      <!-- Abstract -->
+      <section id="abstract">
+        <div class="abstract-card">
+          <div class="abstract-label">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line></svg>
+            Abstract
+          </div>
+          <p>This project examines whether weather conditions at a departure airport are associated with a higher chance of a flight departure delay of 15 minutes or more. The study combines flight records from the US Department of Transportation Bureau of Transportation Statistics (BTS) with hourly historical weather data from Open-Meteo. The study covers January and February 2024 and includes seven US airports: ATL, ORD, DFW, DEN, LAX, JFK, and SEA.</p>
+          <p>The original BTS extract contained 253,327 flight records. After separating cancelled flights, the main analysis used 247,750 operated flights. Hourly weather records were collected for the seven airport locations, producing 10,248 weather observations. Every operated flight was matched to a weather record using the origin airport and the scheduled departure hour in UTC.</p>
+          <p>Overall, 20.6% of operated flights had a departure delay of at least 15 minutes. Delay rates differed across airports and departure hours. Snow and rain categories had the highest observed delay rates. A Chi-Square Test found a statistically significant association between weather category and delay status, but Cramer's V showed that the association was weak in size. These results describe associations and do not prove that weather caused the delays.</p>
+          <div class="keywords-row">
+            <strong>Keywords:</strong> flight delays, weather, data integration, exploratory data analysis, BTS, Open-Meteo.
+          </div>
+        </div>
+
+        <!-- Dataset Snapshot KPI Cards -->
+        <div class="kpi-strip">
+          <div class="kpi-card">
+            <div class="kpi-number">253,327</div>
+            <div class="kpi-desc">Original BTS Flight Records</div>
+          </div>
+          <div class="kpi-card accent-teal">
+            <div class="kpi-number">247,750</div>
+            <div class="kpi-desc">Operated Flights (100% Matched)</div>
+          </div>
+          <div class="kpi-card accent-amber">
+            <div class="kpi-number">10,248</div>
+            <div class="kpi-desc">Hourly Weather Observations</div>
+          </div>
+          <div class="kpi-card accent-coral">
+            <div class="kpi-number">20.6%</div>
+            <div class="kpi-desc">Overall Delay Rate (15+ min)</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 1 -->
+      <section id="sec1">
+        <div class="section-header">
+          <span class="section-num">01</span>
+          <h2>1. Introduction</h2>
+        </div>
+        <p>Flight delays can affect passengers, airlines, airport operations, and the wider transport system. Weather can make airport operations more difficult, but it is not the only reason flights are delayed. Airline schedules, airport capacity, air traffic control, aircraft availability, and earlier delays in the same aircraft rotation can also affect departure time.</p>
+        <p>This project uses real flight and weather data to study patterns in departure delays. It focuses on whether weather conditions recorded around the scheduled departure hour are associated with a higher delay rate at selected airports. The analysis is observational: it compares patterns in existing data and does not test a controlled cause-and-effect relationship.</p>
+
+        <h3>1.1 Research question</h3>
+        <div class="callout callout-research">
+          <div class="callout-title">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="12" cy="12" r="10"></circle><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
+            Main research question
+          </div>
+          <p>Are weather conditions at a departure airport associated with a higher probability of a flight departure delay of at least 15 minutes?</p>
+        </div>
+
+        <h3>1.2 Project objectives</h3>
+        <ol class="styled-list">
+          <li>Collect and inspect real flight and historical weather data from two sources.</li>
+          <li>Clean the selected fields, check missing values and duplicates, and standardize dates and time zones.</li>
+          <li>Match each operated flight with an hourly weather record for its origin airport.</li>
+          <li>Describe delay patterns by airport, departure hour, weather category, and numerical weather variables.</li>
+          <li>Use one statistical test to examine the association between weather category and delay status.</li>
+        </ol>
+      </section>
+
+      <!-- Section 2 -->
+      <section id="sec2">
+        <div class="section-header">
+          <span class="section-num">02</span>
+          <h2>2. Study Scope and Data Sources</h2>
+        </div>
+
+        <h3>2.1 Study design</h3>
+        <div class="table-container">
+          <table>
+            <thead>
+              <tr>
+                <th style="width: 30%;">Item</th>
+                <th>Project choice</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Geography</strong></td>
+                <td>United States</td>
+              </tr>
+              <tr>
+                <td><strong>Airports</strong></td>
+                <td>ATL, ORD, DFW, DEN, LAX, JFK, SEA</td>
+              </tr>
+              <tr>
+                <td><strong>Flight study period</strong></td>
+                <td>January 1 to February 29, 2024 (local flight dates)</td>
+              </tr>
+              <tr>
+                <td><strong>Weather coverage</strong></td>
+                <td>January 1 to March 1, 2024 in UTC, to cover local-time departures near the end of February</td>
+              </tr>
+              <tr>
+                <td><strong>Unit of analysis</strong></td>
+                <td>One operated flight departure</td>
+              </tr>
+              <tr>
+                <td><strong>Main outcome</strong></td>
+                <td>DepDel15: 1 if departure delay is 15 minutes or more; otherwise 0</td>
+              </tr>
+              <tr>
+                <td><strong>Secondary outcome</strong></td>
+                <td>DepDelayMinutes: departure delay duration, with early departures set to zero</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>2.2 Data sources</h3>
+        <div class="source-grid">
+          <div class="source-card">
+            <span class="source-badge">Source 1</span>
+            <p><strong>BTS Reporting Carrier On-Time Performance.</strong> Monthly January and February 2024 ZIP files were downloaded from the official TranStats portal. The selected fields describe flight date, airline, flight number, origin and destination, scheduled and actual departure times, departure delay, the 15-minute delay indicator, cancellation status, and cancellation reason. BTS defines DepDel15 as the departure delay indicator for 15 minutes or more, while DepDelayMinutes sets early departures to zero [1, 2].</p>
+          </div>
+          <div class="source-card">
+            <span class="source-badge">Source 2</span>
+            <p><strong>Open-Meteo Historical Weather API.</strong> Hourly weather data were requested for the coordinates of the seven airports. The request used the ECMWF IFS model option, UTC timestamps, Celsius for temperature, knots for wind, and millimetres for precipitation. Open-Meteo documents ECMWF IFS historical data at about 9 km resolution from 2017 onward [3].</p>
+          </div>
+        </div>
+
+        <h3>2.3 Weather variables</h3>
+        <div class="table-container">
+          <table>
+            <thead>
+              <tr>
+                <th style="width: 30%;">Variable</th>
+                <th>Meaning</th>
+                <th style="width: 18%;">Unit</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code class="var-tag">temperature_2m</code></td>
+                <td>Air temperature at 2 m</td>
+                <td>°C</td>
+              </tr>
+              <tr>
+                <td><code class="var-tag">relative_humidity_2m</code></td>
+                <td>Relative humidity at 2 m</td>
+                <td>%</td>
+              </tr>
+              <tr>
+                <td><code class="var-tag">precipitation</code></td>
+                <td>Total precipitation in the preceding hour</td>
+                <td>mm</td>
+              </tr>
+              <tr>
+                <td><code class="var-tag">wind_speed_10m</code></td>
+                <td>Wind speed at 10 m</td>
+                <td>knots</td>
+              </tr>
+              <tr>
+                <td><code class="var-tag">wind_gusts_10m</code></td>
+                <td>Wind gusts at 10 m</td>
+                <td>knots</td>
+              </tr>
+              <tr>
+                <td><code class="var-tag">wind_direction_10m</code></td>
+                <td>Wind direction at 10 m</td>
+                <td>degrees</td>
+              </tr>
+              <tr>
+                <td><code class="var-tag">cloud_cover</code></td>
+                <td>Total cloud cover</td>
+                <td>%</td>
+              </tr>
+              <tr>
+                <td><code class="var-tag">pressure_msl</code></td>
+                <td>Mean sea-level pressure</td>
+                <td>hPa</td>
+              </tr>
+              <tr>
+                <td><code class="var-tag">weather_code</code></td>
+                <td>Weather category code</td>
+                <td>WMO code</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p>The weather data are model-based historical estimates, not direct measurements from a sensor located exactly at each gate. The values are used as hourly weather indicators for the airport area.</p>
+      </section>
+
+      <!-- Section 3 -->
+      <section id="sec3">
+        <div class="section-header">
+          <span class="section-num">03</span>
+          <h2>3. Data Preparation and Integration</h2>
+        </div>
+
+        <h3>3.1 BTS data cleaning</h3>
+        <p>The two monthly BTS files were read in chunks to reduce memory use. Only the seven selected origin airports and the required columns were kept. The original ZIP files were retained in the raw-data folder, and transformations were applied to working copies.</p>
+        <ul class="styled-list">
+          <li>FlightDate was converted to a datetime type.</li>
+          <li>Airport and airline codes were stripped of extra spaces and converted to uppercase.</li>
+          <li>The flight number was treated as an identifier and stored as text.</li>
+          <li>The dataset was separated into operated flights and cancelled flights. Cancelled flights were not included in the main departure-delay analysis.</li>
+          <li>The scheduled departure time (CRSDepTime) was checked as an HHMM value. No invalid or missing scheduled departure times were found among the 247,750 operated flights. Local scheduled departure timestamps were built from FlightDate and CRSDepTime, then converted to UTC using each airport's time zone.</li>
+        </ul>
+
+        <h3>3.2 Delay data checks</h3>
+        <p>The three delay fields were checked for consistency. There were no negative DepDelayMinutes values, no differences between DepDel15 and the 15-minute rule calculated from DepDelayMinutes, and no differences between DepDelayMinutes and DepDelay clipped at zero. There were 213 operated flights with delays above 12 hours. Their reported delay durations were consistent with the scheduled and actual clock times after allowing for midnight crossings and complete 24-hour periods, so they were retained.</p>
+
+        <h3>3.3 Weather data checks</h3>
+        <p>The Open-Meteo dataset contained 10,248 rows: 1,464 hourly records for each of seven airport locations. The time range was January 1, 2024 00:00 UTC through March 1, 2024 23:00 UTC. There were no missing values and no duplicate airport-hour records.</p>
+        <p>Basic range checks found no invalid values in relative humidity, precipitation, wind speed, wind gusts, wind direction, or cloud cover. Temperature and pressure were summarized but were not included in these specific range checks. No weather values were changed or removed because of the checks.</p>
+
+        <h3>3.4 Time matching and integration</h3>
+        <p>BTS scheduled departure times are local to the origin airport. Each scheduled time was converted to UTC. Since Open-Meteo provides hourly records, the flight timestamp was rounded down to the beginning of its UTC hour. A left join matched the flight origin and hourly timestamp to the weather airport and timestamp. The join was validated as many-to-one, because several flights may share the same airport-hour weather record.</p>
+
+        <div class="table-container">
+          <table>
+            <thead>
+              <tr>
+                <th>Merge result</th>
+                <th class="num-col">Flights</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Matched to weather (both)</td>
+                <td class="num-col">247,750</td>
+              </tr>
+              <tr>
+                <td>No matching weather record (left only)</td>
+                <td class="num-col">0</td>
+              </tr>
+              <tr class="row-highlight">
+                <td>Total operated flights</td>
+                <td class="num-col">247,750</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="callout callout-success">
+          <div class="callout-title">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"></polyline></svg>
+            Integration result
+          </div>
+          <p>All 247,750 operated flights matched an hourly weather record. The nine selected weather variables had no missing values after the merge. The temporary merge-audit fields were removed after validation.</p>
+        </div>
+
+        <p>Most hourly variables are values for the indicated hour. Precipitation is different: it is the total during the preceding hour. Therefore, a positive precipitation value does not mean that rain or snow was falling at the exact scheduled departure minute [3].</p>
+      </section>
+
+      <!-- Section 4 -->
+      <section id="sec4">
+        <div class="section-header">
+          <span class="section-num">04</span>
+          <h2>4. Results: Flight Delay Patterns</h2>
+        </div>
+
+        <h3>4.1 Final analysis sample</h3>
+        <p>The original extract contained 253,327 records. It included 247,750 operated flights (97.8%) and 5,577 cancelled flights (2.2%). The main analysis focuses on operated flights because the target outcome is departure delay among flights that operated.</p>
+
+        <div class="table-container">
+          <table>
+            <thead>
+              <tr>
+                <th>Measure</th>
+                <th class="num-col">Count</th>
+                <th class="num-col">Share of original extract</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="row-highlight">
+                <td>All selected BTS records</td>
+                <td class="num-col">253,327</td>
+                <td class="num-col">100.0%</td>
+              </tr>
+              <tr>
+                <td>Operated flights used in main analysis</td>
+                <td class="num-col">247,750</td>
+                <td class="num-col">97.8%</td>
+              </tr>
+              <tr>
+                <td>Cancelled flights analysed separately</td>
+                <td class="num-col">5,577</td>
+                <td class="num-col">2.2%</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>4.2 Overall departure delay distribution</h3>
+        <p>Among operated flights, 196,706 flights (79.4%) had a departure delay below 15 minutes, while 51,044 flights (20.6%) had a delay of at least 15 minutes. In simple terms, about one in five operated flights met the project's delay definition.</p>
+
+        <!-- REDESIGNED FIGURE 1 -->
+        <figure class="figure-card">
+          <div class="figure-top">
+            <span class="figure-chart-title">Departure Delay Distribution</span>
+            <span class="figure-pill">n = 247,750 operated flights</span>
+          </div>
+          <div class="figure-svg-wrap">
+            <svg viewBox="0 0 760 275" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Departure Delay Distribution">
+              <defs>
+                <linearGradient id="gradOnTime" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#1D4E89"></stop>
+                  <stop offset="100%" stop-color="#0B2545"></stop>
+                </linearGradient>
+                <linearGradient id="gradDelayed" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#E66C37"></stop>
+                  <stop offset="100%" stop-color="#C83E3B"></stop>
+                </linearGradient>
+              </defs>
+
+              <!-- Background Gridlines -->
+              <g stroke="#E2E8F0" stroke-width="1" stroke-dasharray="4 4">
+                <line x1="88" y1="36" x2="720" y2="36"></line>
+                <line x1="88" y1="78" x2="720" y2="78"></line>
+                <line x1="88" y1="120" x2="720" y2="120"></line>
+                <line x1="88" y1="162" x2="720" y2="162"></line>
+              </g>
+              <line x1="88" y1="204" x2="720" y2="204" stroke="#94A3B8" stroke-width="1.5"></line>
+
+              <!-- Y-Axis Labels -->
+              <g font-family="JetBrains Mono, monospace" font-size="11.5" fill="#64748B" text-anchor="end">
+                <text x="78" y="40">80%</text>
+                <text x="78" y="82">60%</text>
+                <text x="78" y="124">40%</text>
+                <text x="78" y="166">20%</text>
+                <text x="78" y="208">0%</text>
+              </g>
+
+              <!-- Y-Axis Title -->
+              <text x="24" y="120" font-family="Inter, sans-serif" font-size="12" font-weight="600" fill="#475569" text-anchor="middle" transform="rotate(-90 24 120)">Share of operated flights (%)</text>
+
+              <!-- Bar 1: Not delayed (79.4% -> height = 166.7px from y=204 -> y=37.3) -->
+              <rect x="165" y="37.3" width="180" height="166.7" rx="8" fill="url(#gradOnTime)"></rect>
+              <rect x="165" y="196" width="180" height="8" fill="#0B2545"></rect>
+              <!-- Callout Pill above Bar 1 -->
+              <rect x="180" y="6" width="150" height="25" rx="6" fill="#EFF6FF" stroke="#BFDBFE"></rect>
+              <text x="255" y="22.5" font-family="Inter, sans-serif" font-size="12.5" font-weight="700" fill="#0B2545" text-anchor="middle">79.4% (196,706)</text>
+
+              <!-- Bar 2: Delayed (20.6% -> height = 43.3px from y=204 -> y=160.7) -->
+              <rect x="455" y="160.7" width="180" height="43.3" rx="8" fill="url(#gradDelayed)"></rect>
+              <rect x="455" y="196" width="180" height="8" fill="#C83E3B"></rect>
+              <!-- Callout Pill above Bar 2 -->
+              <rect x="475" y="129" width="140" height="25" rx="6" fill="#FFF7ED" stroke="#FED7AA"></rect>
+              <text x="545" y="145.5" font-family="Inter, sans-serif" font-size="12.5" font-weight="700" fill="#C83E3B" text-anchor="middle">20.6% (51,044)</text>
+
+              <!-- Ratio Note Callout -->
+              <g transform="translate(455, 58)">
+                <rect x="0" y="0" width="180" height="52" rx="8" fill="#F8FAFC" stroke="#E2E8F0"></rect>
+                <text x="90" y="21" font-family="Inter, sans-serif" font-size="11.5" font-weight="700" fill="#334155" text-anchor="middle">~1 in 5 Operated Flights</text>
+                <text x="90" y="38" font-family="Inter, sans-serif" font-size="11" fill="#64748B" text-anchor="middle">Delayed by 15+ minutes</text>
+              </g>
+
+              <!-- X-Axis Labels -->
+              <g font-family="Inter, sans-serif" text-anchor="middle">
+                <text x="255" y="228" font-size="13.5" font-weight="700" fill="#0F172A">Not delayed</text>
+                <text x="255" y="246" font-size="12" fill="#64748B">(&lt;15 min)</text>
+
+                <text x="545" y="228" font-size="13.5" font-weight="700" fill="#0F172A">Delayed</text>
+                <text x="545" y="246" font-size="12" fill="#64748B">(15+ min)</text>
+              </g>
+            </svg>
+          </div>
+          <figcaption class="figure-caption">
+            <strong>Figure 1.</strong> Share and count of operated flights by the 15-minute departure-delay definition.
+          </figcaption>
+        </figure>
+
+        <h3>4.3 Cancellations and missing values in BTS</h3>
+        <p>The initial BTS extract had 5,385 missing values in DepDelay, DepDelayMinutes, and DepDel15. The missing-value cross-tabulation showed that all 5,385 occurred in cancelled flights. The operated-flight subset had no missing values in the main delay outcome or delay minutes.</p>
+        <p>CancellationCode was missing for 247,750 records, exactly the number of non-cancelled flights. These values are structural: a cancellation reason is not expected when a flight was not cancelled. Among the 5,577 cancelled flights, code A (air carrier) appeared 2,477 times (44.41%), code B (weather) appeared 2,943 times (52.77%), and code C (National Aviation System) appeared 157 times (2.82%).</p>
+
+        <div class="callout callout-info">
+          <div class="callout-title">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>
+            Missing-data decision
+          </div>
+          <p>Cancelled flights and cancellation codes were not imputed. These missing values are linked to flight status and should not be filled with estimated departure delays or cancellation reasons.</p>
+        </div>
+      </section>
+
+      <!-- Section 5 -->
+      <section id="sec5">
+        <div class="section-header">
+          <span class="section-num">05</span>
+          <h2>5. Delay Rates by Airport and Departure Time</h2>
+        </div>
+
+        <h3>5.1 Differences across airports</h3>
+        <p>Delay rates were calculated within each airport instead of comparing delayed-flight counts alone. This makes the airport comparison more useful because the number of flights differs by airport.</p>
+
+        <!-- REDESIGNED FIGURE 2 -->
+        <figure class="figure-card">
+          <div class="figure-top">
+            <span class="figure-chart-title">Departure Delay Rate by Airport</span>
+            <span class="figure-pill">7 US Origin Airports • Ranked</span>
+          </div>
+          <div class="figure-svg-wrap">
+            <svg viewBox="0 0 760 325" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Departure Delay Rate by Airport">
+              <defs>
+                <linearGradient id="airportHigh" x1="0" y1="0" x2="1" y2="0">
+                  <stop offset="0%" stop-color="#1D4E89"></stop>
+                  <stop offset="100%" stop-color="#D95D39"></stop>
+                </linearGradient>
+                <linearGradient id="airportMid" x1="0" y1="0" x2="1" y2="0">
+                  <stop offset="0%" stop-color="#1D4E89"></stop>
+                  <stop offset="100%" stop-color="#2B6CB0"></stop>
+                </linearGradient>
+                <linearGradient id="airportLow" x1="0" y1="0" x2="1" y2="0">
+                  <stop offset="0%" stop-color="#0F766E"></stop>
+                  <stop offset="100%" stop-color="#14B8A6"></stop>
+                </linearGradient>
+              </defs>
+
+              <!-- Plot area: x from 95 to 575 (width 480px represents 0% to 30% -> 16px per 1%) -->
+              <!-- Gridlines -->
+              <g stroke="#E2E8F0" stroke-width="1">
+                <line x1="95" y1="24" x2="95" y2="268"></line>
+                <line x1="175" y1="24" x2="175" y2="268" stroke-dasharray="4 4"></line>
+                <line x1="255" y1="24" x2="255" y2="268" stroke-dasharray="4 4"></line>
+                <line x1="335" y1="24" x2="335" y2="268" stroke-dasharray="4 4"></line>
+                <line x1="415" y1="24" x2="415" y2="268" stroke-dasharray="4 4"></line>
+                <line x1="495" y1="24" x2="495" y2="268" stroke-dasharray="4 4"></line>
+                <line x1="575" y1="24" x2="575" y2="268" stroke-dasharray="4 4"></line>
+              </g>
+
+              <!-- Overall Average Reference Line at 20.6% -> x = 95 + 20.6 * 16 = 424.6 -->
+              <line x1="424.6" y1="18" x2="424.6" y2="268" stroke="#64748B" stroke-width="1.5" stroke-dasharray="5 3"></line>
+              <rect x="374" y="4" width="102" height="18" rx="4" fill="#F1F5F9" stroke="#CBD5E1"></rect>
+              <text x="425" y="16" font-family="Inter, sans-serif" font-size="10.5" font-weight="700" fill="#475569" text-anchor="middle">Overall Avg: 20.6%</text>
+
+              <!-- Row 1: DEN 25.71% (n=43,924) -> w = 25.71 * 16 = 411.36 -->
+              <g transform="translate(0, 32)">
+                <rect x="36" y="3" width="48" height="22" rx="5" fill="#FFF7ED" stroke="#FED7AA"></rect>
+                <text x="60" y="18" font-family="JetBrains Mono, monospace" font-size="12.5" font-weight="700" fill="#C83E3B" text-anchor="middle">DEN</text>
+                <rect x="95" y="4" width="480" height="20" rx="5" fill="#F8FAFC"></rect>
+                <rect x="95" y="4" width="411.4" height="20" rx="5" fill="url(#airportHigh)"></rect>
+                <text x="586" y="18" font-family="Inter, sans-serif" font-size="12.5" font-weight="700" fill="#0F172A">25.71% <tspan font-weight="500" fill="#64748B">(n=43,924)</tspan></text>
+              </g>
+
+              <!-- Row 2: DFW 23.49% (n=45,572) -> w = 23.49 * 16 = 375.84 -->
+              <g transform="translate(0, 66)">
+                <rect x="36" y="3" width="48" height="22" rx="5" fill="#EFF6FF" stroke="#BFDBFE"></rect>
+                <text x="60" y="18" font-family="JetBrains Mono, monospace" font-size="12.5" font-weight="700" fill="#1D4E89" text-anchor="middle">DFW</text>
+                <rect x="95" y="4" width="480" height="20" rx="5" fill="#F8FAFC"></rect>
+                <rect x="95" y="4" width="375.8" height="20" rx="5" fill="url(#airportMid)"></rect>
+                <text x="586" y="18" font-family="Inter, sans-serif" font-size="12.5" font-weight="700" fill="#0F172A">23.49% <tspan font-weight="500" fill="#64748B">(n=45,572)</tspan></text>
+              </g>
+
+              <!-- Row 3: ORD 20.62% (n=38,399) -> w = 20.62 * 16 = 329.92 -->
+              <g transform="translate(0, 100)">
+                <rect x="36" y="3" width="48" height="22" rx="5" fill="#EFF6FF" stroke="#BFDBFE"></rect>
+                <text x="60" y="18" font-family="JetBrains Mono, monospace" font-size="12.5" font-weight="700" fill="#1D4E89" text-anchor="middle">ORD</text>
+                <rect x="95" y="4" width="480" height="20" rx="5" fill="#F8FAFC"></rect>
+                <rect x="95" y="4" width="329.9" height="20" rx="5" fill="url(#airportMid)"></rect>
+                <text x="586" y="18" font-family="Inter, sans-serif" font-size="12.5" font-weight="700" fill="#0F172A">20.62% <tspan font-weight="500" fill="#64748B">(n=38,399)</tspan></text>
+              </g>
+
+              <!-- Row 4: SEA 19.71% (n=21,855) -> w = 19.71 * 16 = 315.36 -->
+              <g transform="translate(0, 134)">
+                <rect x="36" y="3" width="48" height="22" rx="5" fill="#F1F5F9" stroke="#CBD5E1"></rect>
+                <text x="60" y="18" font-family="JetBrains Mono, monospace" font-size="12.5" font-weight="700" fill="#334155" text-anchor="middle">SEA</text>
+                <rect x="95" y="4" width="480" height="20" rx="5" fill="#F8FAFC"></rect>
+                <rect x="95" y="4" width="315.4" height="20" rx="5" fill="url(#airportMid)"></rect>
+                <text x="586" y="18" font-family="Inter, sans-serif" font-size="12.5" font-weight="700" fill="#0F172A">19.71% <tspan font-weight="500" fill="#64748B">(n=21,855)</tspan></text>
+              </g>
+
+              <!-- Row 5: JFK 18.85% (n=18,312) -> w = 18.85 * 16 = 301.6 -->
+              <g transform="translate(0, 168)">
+                <rect x="36" y="3" width="48" height="22" rx="5" fill="#F1F5F9" stroke="#CBD5E1"></rect>
+                <text x="60" y="18" font-family="JetBrains Mono, monospace" font-size="12.5" font-weight="700" fill="#334155" text-anchor="middle">JFK</text>
+                <rect x="95" y="4" width="480" height="20" rx="5" fill="#F8FAFC"></rect>
+                <rect x="95" y="4" width="301.6" height="20" rx="5" fill="url(#airportMid)"></rect>
+                <text x="586" y="18" font-family="Inter, sans-serif" font-size="12.5" font-weight="700" fill="#0F172A">18.85% <tspan font-weight="500" fill="#64748B">(n=18,312)</tspan></text>
+              </g>
+
+              <!-- Row 6: LAX 17.25% (n=28,845) -> w = 17.25 * 16 = 276.0 -->
+              <g transform="translate(0, 202)">
+                <rect x="36" y="3" width="48" height="22" rx="5" fill="#F1F5F9" stroke="#CBD5E1"></rect>
+                <text x="60" y="18" font-family="JetBrains Mono, monospace" font-size="12.5" font-weight="700" fill="#334155" text-anchor="middle">LAX</text>
+                <rect x="95" y="4" width="480" height="20" rx="5" fill="#F8FAFC"></rect>
+                <rect x="95" y="4" width="276.0" height="20" rx="5" fill="url(#airportMid)"></rect>
+                <text x="586" y="18" font-family="Inter, sans-serif" font-size="12.5" font-weight="700" fill="#0F172A">17.25% <tspan font-weight="500" fill="#64748B">(n=28,845)</tspan></text>
+              </g>
+
+              <!-- Row 7: ATL 16.51% (n=50,843) -> w = 16.51 * 16 = 264.16 -->
+              <g transform="translate(0, 236)">
+                <rect x="36" y="3" width="48" height="22" rx="5" fill="#F0FDFA" stroke="#99F6E4"></rect>
+                <text x="60" y="18" font-family="JetBrains Mono, monospace" font-size="12.5" font-weight="700" fill="#0F766E" text-anchor="middle">ATL</text>
+                <rect x="95" y="4" width="480" height="20" rx="5" fill="#F8FAFC"></rect>
+                <rect x="95" y="4" width="264.2" height="20" rx="5" fill="url(#airportLow)"></rect>
+                <text x="586" y="18" font-family="Inter, sans-serif" font-size="12.5" font-weight="700" fill="#0F172A">16.51% <tspan font-weight="500" fill="#64748B">(n=50,843)</tspan></text>
+              </g>
+
+              <!-- X-Axis Baseline & Labels -->
+              <line x1="95" y1="268" x2="575" y2="268" stroke="#94A3B8" stroke-width="1.5"></line>
+              <g font-family="JetBrains Mono, monospace" font-size="11.5" fill="#64748B" text-anchor="middle">
+                <text x="95" y="286">0%</text>
+                <text x="175" y="286">5%</text>
+                <text x="255" y="286">10%</text>
+                <text x="335" y="286">15%</text>
+                <text x="415" y="286">20%</text>
+                <text x="495" y="286">25%</text>
+                <text x="575" y="286">30%</text>
+              </g>
+              <text x="335" y="310" font-family="Inter, sans-serif" font-size="12" font-weight="600" fill="#475569" text-anchor="middle">Flights delayed by 15+ minutes (%)</text>
+            </svg>
+          </div>
+          <figcaption class="figure-caption">
+            <strong>Figure 2.</strong> Departure delay rate by origin airport. Labels also show the number of operated flights.
+          </figcaption>
+        </figure>
+
+        <p>DEN had the highest observed delay rate (25.71%), while ATL had the lowest (16.51%). The difference is about 9.2 percentage points. This is a descriptive airport comparison; it does not show that weather caused the difference.</p>
+
+        <h3>5.2 Differences by local departure hour</h3>
+        <p>The delay rate generally increased from the early morning toward the evening. The lowest rate among the well-populated morning hours was at 05:00 (7.48%). The highest rate was at 20:00 (27.13%). There were no departures in the sample at 02:00, 03:00, or 04:00. Hours 00:00 and 01:00 had relatively few flights, so their rates should be read carefully.</p>
+
+        <!-- REDESIGNED FIGURE 3 -->
+        <figure class="figure-card">
+          <div class="figure-top">
+            <span class="figure-chart-title">Departure Delay Rate by Local Hour</span>
+            <span class="figure-pill">00:00 – 23:00 Local Time</span>
+          </div>
+          <div class="figure-svg-wrap">
+            <svg viewBox="0 0 760 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Departure Delay Rate by Local Hour">
+              <defs>
+                <linearGradient id="hourlyArea" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#1D4E89" stop-opacity="0.24"></stop>
+                  <stop offset="100%" stop-color="#1D4E89" stop-opacity="0.01"></stop>
+                </linearGradient>
+              </defs>
+
+              <!-- Plot Box: x from 72 to 724 (width 652 -> step = 652 / 23 = 28.348px per hour) -->
+              <!-- Y Box: y from 32 (30%) to 232 (0%) -> 200px for 30% -> 6.667px per 1% -->
+
+              <!-- Horizontal Gridlines -->
+              <g stroke="#E2E8F0" stroke-width="1" stroke-dasharray="4 4">
+                <line x1="72" y1="32" x2="724" y2="32"></line>
+                <line x1="72" y1="98.7" x2="724" y2="98.7"></line>
+                <line x1="72" y1="165.3" x2="724" y2="165.3"></line>
+              </g>
+              <line x1="72" y1="232" x2="724" y2="232" stroke="#94A3B8" stroke-width="1.5"></line>
+
+              <!-- Shaded Gap Zone for hours 02:00 - 04:00 (x from 115 to 200) -->
+              <rect x="114.5" y="32" width="85" height="200" fill="#F8FAFC" stroke="#E2E8F0" stroke-dasharray="3 3"></rect>
+              <text x="157" y="130" font-family="Inter, sans-serif" font-size="10.5" font-weight="600" fill="#94A3B8" text-anchor="middle" transform="rotate(-90 157 130)">No departures (02–04)</text>
+
+              <!-- Overall Mean Line 20.6% -> y = 232 - 20.6*6.667 = 94.7 -->
+              <line x1="72" y1="94.7" x2="724" y2="94.7" stroke="#94A3B8" stroke-width="1.2" stroke-dasharray="5 4"></line>
+              <text x="720" y="88" font-family="Inter, sans-serif" font-size="10.5" font-weight="600" fill="#64748B" text-anchor="end">Avg: 20.6%</text>
+
+              <!-- Y-Axis Ticks -->
+              <g font-family="JetBrains Mono, monospace" font-size="11.5" fill="#64748B" text-anchor="end">
+                <text x="62" y="36">30%</text>
+                <text x="62" y="102.7">20%</text>
+                <text x="62" y="169.3">10%</text>
+                <text x="62" y="236">0%</text>
+              </g>
+              <text x="20" y="132" font-family="Inter, sans-serif" font-size="12" font-weight="600" fill="#475569" text-anchor="middle" transform="rotate(-90 20 132)">Flights delayed by 15+ minutes (%)</text>
+
+              <!-- Segment 1: Hours 0 (23.7%) and 1 (15.9%) -->
+              <!-- h0: x=72, y=232 - 23.7*6.667 = 74.0 -->
+              <!-- h1: x=100.3, y=232 - 15.9*6.667 = 126.0 -->
+              <polygon points="72,232 72,74.0 100.3,126.0 100.3,232" fill="url(#hourlyArea)"></polygon>
+              <polyline points="72,74.0 100.3,126.0" fill="none" stroke="#1D4E89" stroke-width="2.8" stroke-linecap="round"></polyline>
+
+              <!-- Segment 2: Hours 5 to 23 -->
+              <!-- Coordinates (x = 72 + h*28.348, y = 232 - rate*6.667):
+                   h5: 213.7, 182.1 (7.48%)
+                   h6: 242.1, 179.3 (7.9%)
+                   h7: 270.4, 160.7 (10.7%)
+                   h8: 298.8, 140.7 (13.7%)
+                   h9: 327.1, 113.3 (17.8%)
+                   h10: 355.5, 104.0 (19.2%)
+                   h11: 383.8, 92.7 (20.9%)
+                   h12: 412.2, 94.0 (20.7%)
+                   h13: 440.5, 84.7 (22.1%)
+                   h14: 468.9, 76.0 (23.4%)
+                   h15: 497.2, 71.3 (24.1%)
+                   h16: 525.6, 74.0 (23.7%)
+                   h17: 553.9, 63.3 (25.3%)
+                   h18: 582.3, 55.3 (26.5%)
+                   h19: 610.6, 53.3 (26.8%)
+                   h20: 639.0, 51.1 (27.13%)
+                   h21: 667.3, 90.0 (21.3%)
+                   h22: 695.7, 99.3 (19.9%)
+                   h23: 724.0, 95.3 (20.5%)
+              -->
+              <polygon points="213.7,232 213.7,182.1 242.1,179.3 270.4,160.7 298.8,140.7 327.1,113.3 355.5,104.0 383.8,92.7 412.2,94.0 440.5,84.7 468.9,76.0 497.2,71.3 525.6,74.0 553.9,63.3 582.3,55.3 610.6,53.3 639.0,51.1 667.3,90.0 695.7,99.3 724.0,95.3 724.0,232" fill="url(#hourlyArea)"></polygon>
+              <polyline points="213.7,182.1 242.1,179.3 270.4,160.7 298.8,140.7 327.1,113.3 355.5,104.0 383.8,92.7 412.2,94.0 440.5,84.7 468.9,76.0 497.2,71.3 525.6,74.0 553.9,63.3 582.3,55.3 610.6,53.3 639.0,51.1 667.3,90.0 695.7,99.3 724.0,95.3" fill="none" stroke="#1D4E89" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"></polyline>
+
+              <!-- Data Dots -->
+              <g fill="#1D4E89" stroke="#FFFFFF" stroke-width="1.8">
+                <circle cx="72" cy="74.0" r="4.2"></circle>
+                <circle cx="100.3" cy="126.0" r="4.2"></circle>
+                <circle cx="242.1" cy="179.3" r="4.2"></circle>
+                <circle cx="270.4" cy="160.7" r="4.2"></circle>
+                <circle cx="298.8" cy="140.7" r="4.2"></circle>
+                <circle cx="327.1" cy="113.3" r="4.2"></circle>
+                <circle cx="355.5" cy="104.0" r="4.2"></circle>
+                <circle cx="383.8" cy="92.7" r="4.2"></circle>
+                <circle cx="412.2" cy="94.0" r="4.2"></circle>
+                <circle cx="440.5" cy="84.7" r="4.2"></circle>
+                <circle cx="468.9" cy="76.0" r="4.2"></circle>
+                <circle cx="497.2" cy="71.3" r="4.2"></circle>
+                <circle cx="525.6" cy="74.0" r="4.2"></circle>
+                <circle cx="553.9" cy="63.3" r="4.2"></circle>
+                <circle cx="582.3" cy="55.3" r="4.2"></circle>
+                <circle cx="610.6" cy="53.3" r="4.2"></circle>
+                <circle cx="667.3" cy="90.0" r="4.2"></circle>
+                <circle cx="695.7" cy="99.3" r="4.2"></circle>
+                <circle cx="724.0" cy="95.3" r="4.2"></circle>
+              </g>
+
+              <!-- Highlighted Low Point (05:00 -> 7.48%) -->
+              <circle cx="213.7" cy="182.1" r="6" fill="#0D9488" stroke="#FFFFFF" stroke-width="2"></circle>
+              <rect x="174" y="193" width="84" height="22" rx="5" fill="#F0FDFA" stroke="#99F6E4"></rect>
+              <text x="216" y="207.5" font-family="Inter, sans-serif" font-size="11" font-weight="700" fill="#0F766E" text-anchor="middle">05:00: 7.48%</text>
+
+              <!-- Highlighted Peak Point (20:00 -> 27.13%) -->
+              <circle cx="639.0" cy="51.1" r="6" fill="#C83E3B" stroke="#FFFFFF" stroke-width="2"></circle>
+              <rect x="588" y="21" width="102" height="22" rx="5" fill="#FFF7ED" stroke="#FED7AA"></rect>
+              <text x="639" y="35.5" font-family="Inter, sans-serif" font-size="11" font-weight="700" fill="#C83E3B" text-anchor="middle">20:00: 27.13%</text>
+
+              <!-- X-Axis Hour Labels (0 to 23) -->
+              <g font-family="JetBrains Mono, monospace" font-size="10.5" fill="#475569" text-anchor="middle">
+                <text x="72" y="252">0</text>
+                <text x="100.3" y="252">1</text>
+                <text x="128.7" y="252" fill="#94A3B8">2</text>
+                <text x="157.0" y="252" fill="#94A3B8">3</text>
+                <text x="185.4" y="252" fill="#94A3B8">4</text>
+                <text x="213.7" y="252">5</text>
+                <text x="242.1" y="252">6</text>
+                <text x="270.4" y="252">7</text>
+                <text x="298.8" y="252">8</text>
+                <text x="327.1" y="252">9</text>
+                <text x="355.5" y="252">10</text>
+                <text x="383.8" y="252">11</text>
+                <text x="412.2" y="252">12</text>
+                <text x="440.5" y="252">13</text>
+                <text x="468.9" y="252">14</text>
+                <text x="497.2" y="252">15</text>
+                <text x="525.6" y="252">16</text>
+                <text x="553.9" y="252">17</text>
+                <text x="582.3" y="252">18</text>
+                <text x="610.6" y="252">19</text>
+                <text x="639.0" y="252">20</text>
+                <text x="667.3" y="252">21</text>
+                <text x="695.7" y="252">22</text>
+                <text x="724.0" y="252">23</text>
+              </g>
+              <text x="398" y="282" font-family="Inter, sans-serif" font-size="12" font-weight="600" fill="#475569" text-anchor="middle">Local scheduled departure hour</text>
+            </svg>
+          </div>
+          <figcaption class="figure-caption">
+            <strong>Figure 3.</strong> Delay rate by local scheduled departure hour. Empty hours are shown as gaps.
+          </figcaption>
+        </figure>
+
+        <p>Local time was used for this analysis so that a departure at 08:00 is grouped as 08:00 at each airport, regardless of its UTC offset. The daily pattern may reflect airport traffic, airline scheduling, and delays that build up during the day, as well as weather.</p>
+      </section>
+
+      <!-- Section 6 -->
+      <section id="sec6">
+        <div class="section-header">
+          <span class="section-num">06</span>
+          <h2>6. Flight Delays by Weather Category</h2>
+        </div>
+
+        <p>The Open-Meteo weather codes were grouped into six categories to make the results easier to understand: Clear Sky; Mainly Clear/Partly Cloudy; Overcast; Drizzle; Rain; and Snow. The grouping followed the observed codes in the dataset (0, 1, 2, 3, 51, 53, 55, 61, 63, 65, 71, 73, and 75).</p>
+
+        <div class="table-container">
+          <table>
+            <thead>
+              <tr>
+                <th>Weather category</th>
+                <th class="num-col">Flights</th>
+                <th class="num-col">Delayed flights</th>
+                <th class="num-col">Delay rate</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="row-highlight">
+                <td>Snow</td>
+                <td class="num-col">6,579</td>
+                <td class="num-col">2,936</td>
+                <td class="num-col">44.63%</td>
+              </tr>
+              <tr>
+                <td>Rain</td>
+                <td class="num-col">6,629</td>
+                <td class="num-col">2,011</td>
+                <td class="num-col">30.34%</td>
+              </tr>
+              <tr>
+                <td>Drizzle</td>
+                <td class="num-col">23,033</td>
+                <td class="num-col">5,087</td>
+                <td class="num-col">22.09%</td>
+              </tr>
+              <tr>
+                <td>Mainly clear / partly cloudy</td>
+                <td class="num-col">36,953</td>
+                <td class="num-col">7,579</td>
+                <td class="num-col">20.51%</td>
+              </tr>
+              <tr>
+                <td>Overcast</td>
+                <td class="num-col">88,797</td>
+                <td class="num-col">17,446</td>
+                <td class="num-col">19.65%</td>
+              </tr>
+              <tr>
+                <td>Clear sky</td>
+                <td class="num-col">85,759</td>
+                <td class="num-col">15,985</td>
+                <td class="num-col">18.64%</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- REDESIGNED FIGURE 4 -->
+        <figure class="figure-card">
+          <div class="figure-top">
+            <span class="figure-chart-title">Departure Delay Rate by Weather Category</span>
+            <span class="figure-pill">6 WMO Grouped Categories</span>
+          </div>
+          <div class="figure-svg-wrap">
+            <svg viewBox="0 0 760 295" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Departure Delay Rate by Weather Category">
+              <!-- Plot box: x from 195 to 575 (width 380px represents 0% to 50% -> 7.6px per 1%) -->
+              <g stroke="#E2E8F0" stroke-width="1">
+                <line x1="195" y1="22" x2="195" y2="236"></line>
+                <line x1="271" y1="22" x2="271" y2="236" stroke-dasharray="4 4"></line>
+                <line x1="347" y1="22" x2="347" y2="236" stroke-dasharray="4 4"></line>
+                <line x1="423" y1="22" x2="423" y2="236" stroke-dasharray="4 4"></line>
+                <line x1="499" y1="22" x2="499" y2="236" stroke-dasharray="4 4"></line>
+                <line x1="575" y1="22" x2="575" y2="236" stroke-dasharray="4 4"></line>
+              </g>
+
+              <!-- Overall Mean Line 20.6% -> x = 195 + 20.6 * 7.6 = 351.56 -->
+              <line x1="351.6" y1="16" x2="351.6" y2="236" stroke="#64748B" stroke-width="1.4" stroke-dasharray="5 3"></line>
+              <text x="351.6" y="12" font-family="Inter, sans-serif" font-size="10.5" font-weight="700" fill="#64748B" text-anchor="middle">Overall Avg: 20.6%</text>
+
+              <!-- 1. Snow: 44.63% (n=6,579) -> w = 44.63 * 7.6 = 339.19 -->
+              <g transform="translate(0, 28)">
+                <text x="183" y="18" font-family="Inter, sans-serif" font-size="12.5" font-weight="700" fill="#0F172A" text-anchor="end">Snow</text>
+                <rect x="195" y="4" width="380" height="20" rx="5" fill="#F8FAFC"></rect>
+                <rect x="195" y="4" width="339.2" height="20" rx="5" fill="#C83E3B"></rect>
+                <text x="586" y="18" font-family="Inter, sans-serif" font-size="12.5" font-weight="700" fill="#C83E3B">44.63% <tspan font-weight="500" fill="#64748B">(n=6,579)</tspan></text>
+              </g>
+
+              <!-- 2. Rain: 30.34% (n=6,629) -> w = 30.34 * 7.6 = 230.58 -->
+              <g transform="translate(0, 62)">
+                <text x="183" y="18" font-family="Inter, sans-serif" font-size="12.5" font-weight="700" fill="#0F172A" text-anchor="end">Rain</text>
+                <rect x="195" y="4" width="380" height="20" rx="5" fill="#F8FAFC"></rect>
+                <rect x="195" y="4" width="230.6" height="20" rx="5" fill="#E66C37"></rect>
+                <text x="586" y="18" font-family="Inter, sans-serif" font-size="12.5" font-weight="700" fill="#D95D39">30.34% <tspan font-weight="500" fill="#64748B">(n=6,629)</tspan></text>
+              </g>
+
+              <!-- 3. Drizzle: 22.09% (n=23,033) -> w = 22.09 * 7.6 = 167.88 -->
+              <g transform="translate(0, 96)">
+                <text x="183" y="18" font-family="Inter, sans-serif" font-size="12.5" font-weight="600" fill="#334155" text-anchor="end">Drizzle</text>
+                <rect x="195" y="4" width="380" height="20" rx="5" fill="#F8FAFC"></rect>
+                <rect x="195" y="4" width="167.9" height="20" rx="5" fill="#1D4E89"></rect>
+                <text x="586" y="18" font-family="Inter, sans-serif" font-size="12.5" font-weight="700" fill="#0F172A">22.09% <tspan font-weight="500" fill="#64748B">(n=23,033)</tspan></text>
+              </g>
+
+              <!-- 4. Mainly clear / partly cloudy: 20.51% (n=36,953) -> w = 20.51 * 7.6 = 155.88 -->
+              <g transform="translate(0, 130)">
+                <text x="183" y="18" font-family="Inter, sans-serif" font-size="12" font-weight="600" fill="#334155" text-anchor="end">Mainly clear / partly cloudy</text>
+                <rect x="195" y="4" width="380" height="20" rx="5" fill="#F8FAFC"></rect>
+                <rect x="195" y="4" width="155.9" height="20" rx="5" fill="#2B6CB0"></rect>
+                <text x="586" y="18" font-family="Inter, sans-serif" font-size="12.5" font-weight="700" fill="#0F172A">20.51% <tspan font-weight="500" fill="#64748B">(n=36,953)</tspan></text>
+              </g>
+
+              <!-- 5. Overcast: 19.65% (n=88,797) -> w = 19.65 * 7.6 = 149.34 -->
+              <g transform="translate(0, 164)">
+                <text x="183" y="18" font-family="Inter, sans-serif" font-size="12.5" font-weight="600" fill="#334155" text-anchor="end">Overcast</text>
+                <rect x="195" y="4" width="380" height="20" rx="5" fill="#F8FAFC"></rect>
+                <rect x="195" y="4" width="149.3" height="20" rx="5" fill="#3B82F6"></rect>
+                <text x="586" y="18" font-family="Inter, sans-serif" font-size="12.5" font-weight="700" fill="#0F172A">19.65% <tspan font-weight="500" fill="#64748B">(n=88,797)</tspan></text>
+              </g>
+
+              <!-- 6. Clear sky: 18.64% (n=85,759) -> w = 18.64 * 7.6 = 141.66 -->
+              <g transform="translate(0, 198)">
+                <text x="183" y="18" font-family="Inter, sans-serif" font-size="12.5" font-weight="600" fill="#0F766E" text-anchor="end">Clear sky</text>
+                <rect x="195" y="4" width="380" height="20" rx="5" fill="#F8FAFC"></rect>
+                <rect x="195" y="4" width="141.7" height="20" rx="5" fill="#0D9488"></rect>
+                <text x="586" y="18" font-family="Inter, sans-serif" font-size="12.5" font-weight="700" fill="#0F766E">18.64% <tspan font-weight="500" fill="#64748B">(n=85,759)</tspan></text>
+              </g>
+
+              <!-- X-Axis Baseline & Labels -->
+              <line x1="195" y1="236" x2="575" y2="236" stroke="#94A3B8" stroke-width="1.5"></line>
+              <g font-family="JetBrains Mono, monospace" font-size="11.5" fill="#64748B" text-anchor="middle">
+                <text x="195" y="254">0%</text>
+                <text x="271" y="254">10%</text>
+                <text x="347" y="254">20%</text>
+                <text x="423" y="254">30%</text>
+                <text x="499" y="254">40%</text>
+                <text x="575" y="254">50%</text>
+              </g>
+              <text x="385" y="278" font-family="Inter, sans-serif" font-size="12" font-weight="600" fill="#475569" text-anchor="middle">Flights delayed by 15+ minutes (%)</text>
+            </svg>
+          </div>
+          <figcaption class="figure-caption">
+            <strong>Figure 4.</strong> Departure delay rate by grouped weather category.
+          </figcaption>
+        </figure>
+
+        <p>Snow had the highest observed delay rate (44.63%), followed by rain (30.34%). Clear sky had the lowest rate (18.64%). The rate under Snow was about 2.4 times the rate under Clear Sky. However, the Snow category contained 6,579 flights, compared with 85,759 under Clear Sky. Category sizes and airport differences should be considered when interpreting the comparison.</p>
+
+        <h3>6.1 Chi-Square Test of Independence</h3>
+        <p>A Chi-Square Test of Independence was used to check whether weather category and the binary delay outcome were statistically associated. The null hypothesis stated that the two categories were independent. The alternative hypothesis stated that an association existed.</p>
+
+        <div class="table-container">
+          <table>
+            <thead>
+              <tr>
+                <th>Statistic</th>
+                <th class="num-col">Result</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Chi-Square statistic</td>
+                <td class="num-col">2,987.993</td>
+              </tr>
+              <tr>
+                <td>Degrees of freedom</td>
+                <td class="num-col">5</td>
+              </tr>
+              <tr>
+                <td>P-value</td>
+                <td class="num-col">&lt; 0.001</td>
+              </tr>
+              <tr class="row-highlight">
+                <td>Cramer's V</td>
+                <td class="num-col">0.1098</td>
+              </tr>
+              <tr>
+                <td>Minimum expected cell count</td>
+                <td class="num-col">1,355.47</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p>Because the p-value was below 0.05, the null hypothesis of independence was rejected. Cramer's V (0.1098) indicates a weak association in size. The large sample makes small differences easier to detect statistically. The test is an initial analysis: several flights can share the same airport-hour weather record, so the observations may not be fully independent. The test does not establish causation.</p>
+      </section>
+
+      <!-- Section 7 -->
+      <section id="sec7">
+        <div class="section-header">
+          <span class="section-num">07</span>
+          <h2>7. Numerical Weather Variables</h2>
+        </div>
+
+        <p>Mean and median values were compared between delayed and non-delayed flights. These are unadjusted descriptive summaries across all seven airports and all departure hours.</p>
+
+        <div class="table-container">
+          <table>
+            <thead>
+              <tr>
+                <th>Weather variable</th>
+                <th>Unit</th>
+                <th class="num-col">Not delayed: mean (median)</th>
+                <th class="num-col">Delayed: mean (median)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Temperature</td>
+                <td>°C</td>
+                <td class="num-col">6.62 (6.6)</td>
+                <td class="num-col">4.25 (4.9)</td>
+              </tr>
+              <tr>
+                <td>Relative humidity</td>
+                <td>%</td>
+                <td class="num-col">66.18 (67)</td>
+                <td class="num-col">65.53 (67)</td>
+              </tr>
+              <tr>
+                <td>Precipitation</td>
+                <td>mm</td>
+                <td class="num-col">0.110 (0.0)</td>
+                <td class="num-col">0.236 (0.0)</td>
+              </tr>
+              <tr>
+                <td>Wind speed</td>
+                <td>knots</td>
+                <td class="num-col">7.27 (6.5)</td>
+                <td class="num-col">7.94 (7.1)</td>
+              </tr>
+              <tr>
+                <td>Wind gusts</td>
+                <td>knots</td>
+                <td class="num-col">13.64 (12.2)</td>
+                <td class="num-col">14.89 (13.4)</td>
+              </tr>
+              <tr>
+                <td>Cloud cover</td>
+                <td>%</td>
+                <td class="num-col">56.51 (75)</td>
+                <td class="num-col">60.58 (88)</td>
+              </tr>
+              <tr>
+                <td>Mean sea-level pressure</td>
+                <td>hPa</td>
+                <td class="num-col">1017.26 (1018.0)</td>
+                <td class="num-col">1016.55 (1017.5)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p>Delayed flights were associated with a lower mean temperature and higher mean precipitation, wind speed, wind gusts, and cloud cover. Relative humidity and pressure showed small differences. The temperature boxplots overlapped considerably, and the wind boxplots also showed substantial overlap. These features alone do not clearly separate delayed from non-delayed flights.</p>
+
+        <h3>7.1 Precipitation occurrence</h3>
+        <p>Precipitation has many zero values, so a boxplot of all flights is concentrated at zero. To make the occurrence pattern easier to understand, the analysis counted how often the preceding-hour precipitation value was greater than zero.</p>
+
+        <div class="table-container">
+          <table>
+            <thead>
+              <tr>
+                <th>Measure</th>
+                <th class="num-col">Not delayed</th>
+                <th class="num-col">Delayed</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Flights</td>
+                <td class="num-col">196,706</td>
+                <td class="num-col">51,044</td>
+              </tr>
+              <tr>
+                <td>Flights with positive preceding-hour precipitation</td>
+                <td class="num-col">26,189</td>
+                <td class="num-col">10,013</td>
+              </tr>
+              <tr class="row-highlight">
+                <td>Share with positive precipitation</td>
+                <td class="num-col">13.31%</td>
+                <td class="num-col">19.62%</td>
+              </tr>
+              <tr>
+                <td>Mean precipitation across all flights</td>
+                <td class="num-col">0.110 mm</td>
+                <td class="num-col">0.236 mm</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- REDESIGNED FIGURE 5 -->
+        <figure class="figure-card">
+          <div class="figure-top">
+            <span class="figure-chart-title">Flights with Positive Preceding-Hour Precipitation</span>
+            <span class="figure-pill">Precipitation &gt; 0 mm</span>
+          </div>
+          <div class="figure-svg-wrap">
+            <svg viewBox="0 0 760 270" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Flights with Positive Preceding-Hour Precipitation">
+              <defs>
+                <linearGradient id="precipLow" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#2B6CB0"></stop>
+                  <stop offset="100%" stop-color="#1D4E89"></stop>
+                </linearGradient>
+                <linearGradient id="precipHigh" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#E66C37"></stop>
+                  <stop offset="100%" stop-color="#C83E3B"></stop>
+                </linearGradient>
+              </defs>
+
+              <!-- Y-axis: y from 36 (25%) to 204 (0%) -> 168px for 25% -> 6.72px per 1% -->
+              <g stroke="#E2E8F0" stroke-width="1" stroke-dasharray="4 4">
+                <line x1="88" y1="36" x2="720" y2="36"></line>
+                <line x1="88" y1="69.6" x2="720" y2="69.6"></line>
+                <line x1="88" y1="103.2" x2="720" y2="103.2"></line>
+                <line x1="88" y1="136.8" x2="720" y2="136.8"></line>
+                <line x1="88" y1="170.4" x2="720" y2="170.4"></line>
+              </g>
+              <line x1="88" y1="204" x2="720" y2="204" stroke="#94A3B8" stroke-width="1.5"></line>
+
+              <!-- Y-Axis Ticks -->
+              <g font-family="JetBrains Mono, monospace" font-size="11.5" fill="#64748B" text-anchor="end">
+                <text x="78" y="40">25%</text>
+                <text x="78" y="73.6">20%</text>
+                <text x="78" y="107.2">15%</text>
+                <text x="78" y="140.8">10%</text>
+                <text x="78" y="174.4">5%</text>
+                <text x="78" y="208">0%</text>
+              </g>
+              <text x="24" y="120" font-family="Inter, sans-serif" font-size="12" font-weight="600" fill="#475569" text-anchor="middle" transform="rotate(-90 24 120)">Share of flights (%)</text>
+
+              <!-- Bar 1: Not delayed 13.31% -> height = 13.31 * 6.72 = 89.44px -> y = 114.56 -->
+              <rect x="165" y="114.6" width="180" height="89.4" rx="8" fill="url(#precipLow)"></rect>
+              <rect x="165" y="196" width="180" height="8" fill="#1D4E89"></rect>
+              <rect x="182" y="83" width="146" height="25" rx="6" fill="#EFF6FF" stroke="#BFDBFE"></rect>
+              <text x="255" y="99.5" font-family="Inter, sans-serif" font-size="12.5" font-weight="700" fill="#1D4E89" text-anchor="middle">13.31% (26,189)</text>
+
+              <!-- Bar 2: Delayed (15+ min) 19.62% -> height = 19.62 * 6.72 = 131.85px -> y = 72.15 -->
+              <rect x="455" y="72.2" width="180" height="131.8" rx="8" fill="url(#precipHigh)"></rect>
+              <rect x="455" y="196" width="180" height="8" fill="#C83E3B"></rect>
+              <rect x="472" y="40" width="146" height="25" rx="6" fill="#FFF7ED" stroke="#FED7AA"></rect>
+              <text x="545" y="56.5" font-family="Inter, sans-serif" font-size="12.5" font-weight="700" fill="#C83E3B" text-anchor="middle">19.62% (10,013)</text>
+
+              <!-- Difference Callout Badge -->
+              <g transform="translate(358, 94)">
+                <rect x="0" y="0" width="84" height="36" rx="7" fill="#F8FAFC" stroke="#CBD5E1"></rect>
+                <text x="42" y="15" font-family="Inter, sans-serif" font-size="11" font-weight="700" fill="#0F172A" text-anchor="middle">+6.31 pp</text>
+                <text x="42" y="29" font-family="Inter, sans-serif" font-size="10" fill="#64748B" text-anchor="middle">higher share</text>
+              </g>
+
+              <!-- X-Axis Labels -->
+              <g font-family="Inter, sans-serif" text-anchor="middle">
+                <text x="255" y="228" font-size="13.5" font-weight="700" fill="#0F172A">Not delayed</text>
+                <text x="255" y="246" font-size="11.5" fill="#64748B">Mean: 0.110 mm</text>
+
+                <text x="545" y="228" font-size="13.5" font-weight="700" fill="#0F172A">Delayed (15+ min)</text>
+                <text x="545" y="246" font-size="11.5" fill="#64748B">Mean: 0.236 mm</text>
+              </g>
+            </svg>
+          </div>
+          <figcaption class="figure-caption">
+            <strong>Figure 5.</strong> Share of flights whose matched weather record had positive preceding-hour precipitation.
+          </figcaption>
+        </figure>
+
+        <p>Positive precipitation was more common in the delayed group (19.62%) than in the non-delayed group (13.31%). The mean precipitation across all flights was also higher in the delayed group. This is an association with the preceding-hour precipitation total, not proof that precipitation was falling at the exact departure minute or caused the delay.</p>
+      </section>
+
+      <!-- Section 8 -->
+      <section id="sec8">
+        <div class="section-header">
+          <span class="section-num">08</span>
+          <h2>8. Discussion</h2>
+        </div>
+
+        <p>The analysis found several patterns. First, delay rates differed between airports and across local departure hours. Second, flights matched to Snow and Rain weather categories had higher delay rates than flights matched to Clear Sky. Third, the delayed-flight group had higher mean precipitation, wind speed, wind gusts, and cloud cover, as well as a lower mean temperature.</p>
+        <p>The Chi-Square result supports the presence of a statistical association between weather category and the 15-minute delay outcome. However, Cramer's V shows that the overall association is weak. This means that weather category is related to delay status in the sample, but it does not explain most differences between delayed and non-delayed flights.</p>
+        <p>The findings should not be treated as isolated weather effects. For example, snowy weather is more likely to occur at some airports and times than others. The airport-level and hourly patterns show that these factors vary in the same dataset. A model that controls for airport, month, day, and departure time would be needed to estimate adjusted relationships more carefully. Such a model was outside the current analysis.</p>
+
+        <h3>8.1 Limitations</h3>
+        <ul class="styled-list">
+          <li>The study covers only two winter months in 2024 and seven selected US airports. Results may differ in other seasons or airports.</li>
+          <li>Open-Meteo provides historical model/reanalysis estimates for an airport area, not a direct measurement at the aircraft or gate. The selected grid cell may not match exact airport conditions.</li>
+          <li>Weather data are hourly, while scheduled departures have minute-level times. Flights were matched to the start of the corresponding UTC hour.</li>
+          <li>Precipitation is a total for the preceding hour. It may not represent weather at the exact scheduled departure minute.</li>
+          <li>Several flights may share one airport-hour weather record. This weakens the independence assumption of the simple Chi-Square test.</li>
+          <li>The analysis does not adjust for airline operations, air traffic control, airport congestion, aircraft rotations, staffing, or network disruptions.</li>
+          <li>The numerical weather comparisons are descriptive and unadjusted. Airport and time differences may explain part of the observed gaps.</li>
+        </ul>
+
+        <h3>8.2 Missing values and imputation</h3>
+        <p>No imputation was applied to the main analysis dataset. The Open-Meteo weather dataset had no missing values, and all nine weather variables remained complete after the merge. The missing BTS delay fields were concentrated in cancelled flights, so they were not suitable targets for estimating a delay outcome for an operated flight. Missing cancellation codes in non-cancelled flights were structural and were not imputed.</p>
+
+        <div class="callout callout-warning">
+          <div class="callout-title">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
+            Course requirement still to address
+          </div>
+          <p>The course brief asks for a comparison of at least two imputation methods on a variable with genuine missing values. This comparison has not been completed in the current two-source workflow. A suitable additional variable/source or instructor-approved alternative is still needed before claiming full compliance.</p>
+        </div>
+
+        <h3>8.3 Conclusion</h3>
+        <p>This project combined 247,750 operated flight records with hourly weather data for seven US airports and achieved a 100% match rate. About 20.6% of operated flights had a departure delay of at least 15 minutes. Delay rates varied by airport and local departure hour. Snow and rain categories had the highest observed delay rates, and several weather variables had higher or lower averages in the delayed group.</p>
+        <p>The statistical test found a significant but weak association between weather category and departure delay. The results suggest that weather is one factor related to flight delay patterns, but they do not show that weather alone caused the delays. Future work should include a longer time period and an analysis that controls for airport and departure-time differences.</p>
+      </section>
+
+      <!-- Section 9 -->
+      <section id="sec9">
+        <div class="section-header">
+          <span class="section-num">09</span>
+          <h2>9. Data Ethics, Sources, and Project Notes</h2>
+        </div>
+
+        <h3>9.1 Data use and ethics</h3>
+        <p>The study uses public operational flight records and historical weather data. No passenger names, contact details, or personal identifiers were included in the selected BTS fields. The analysis reports group-level patterns and does not identify individual passengers. Data were not manually edited; cleaning and matching steps were performed in code.</p>
+        <p>BTS data were retrieved from the official US Department of Transportation TranStats portal. The BTS field guide was used to interpret CRSDepTime, DepDelay, DepDelayMinutes, and DepDel15 [1, 2]. The monthly source ZIP files and their accompanying documentation were retained. The project cites the official BTS source and does not assign a separate Creative Commons licence to the BTS extract.</p>
+        <p>Open-Meteo API data are offered under the Creative Commons Attribution 4.0 International (CC BY 4.0) licence. The report credits Open-Meteo and describes the changes made to the data: timestamps were normalized to UTC and hourly records were matched to flight departures; weather measurement values were not manually altered [4]. Attribution: “Weather data by Open-Meteo.com.”</p>
+
+        <h3>9.2 References</h3>
+        <ul class="ref-list">
+          <li><span class="ref-num">[1]</span> U.S. Department of Transportation, Bureau of Transportation Statistics. (2024). Reporting Carrier On-Time Performance (1987-present), January and February 2024 data. TranStats. <a href="https://www.transtats.bts.gov/" target="_blank" rel="noopener">https://www.transtats.bts.gov/</a></li>
+          <li><span class="ref-num">[2]</span> Bureau of Transportation Statistics. (n.d.). TranStats fields: Departure performance definitions. <a href="https://www.transtats.bts.gov/Fields.asp?gnoyr_VQ=FGJ" target="_blank" rel="noopener">https://www.transtats.bts.gov/Fields.asp?gnoyr_VQ=FGJ</a></li>
+          <li><span class="ref-num">[3]</span> Open-Meteo. (n.d.). Historical Weather API: Hourly variables, reanalysis models, units, and valid times. <a href="https://open-meteo.com/en/docs/historical-weather-api" target="_blank" rel="noopener">https://open-meteo.com/en/docs/historical-weather-api</a></li>
+          <li><span class="ref-num">[4]</span> Open-Meteo. (n.d.). Licence and attribution requirements. API data: Creative Commons Attribution 4.0 International (CC BY 4.0). <a href="https://open-meteo.com/en/licence" target="_blank" rel="noopener">https://open-meteo.com/en/licence</a></li>
+          <li><span class="ref-num">[5]</span> Zippenfenig, P. (2023). Open-Meteo.com Weather API [Computer software]. Zenodo. <a href="https://doi.org/10.5281/zenodo.7970649" target="_blank" rel="noopener">https://doi.org/10.5281/zenodo.7970649</a></li>
+        </ul>
+
+        <h3>9.3 AI-use log</h3>
+        <p>Generative AI assistance was used during project development to explain data-science concepts, help debug code, review the notebook structure, and support the preparation and language editing of this report. The student ran the notebook code and checked the numerical outputs used here.</p>
+
+        <h3>9.4 Team contribution statement</h3>
+
+        <div class="table-container">
+          <table>
+            <thead>
+              <tr>
+                <th>Team member</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>1. Ibrahim Samir Ali Elmansoury</strong></td>
+              </tr>
+              <tr>
+                <td><strong>2. Ahmed Adel El-Sayed Hassan El-Ghayati</strong></td>
+              </tr>
+              <tr>
+                <td><strong>3. Hassan Hamed Hassan Rashed</strong></td>
+              </tr>
+              <tr>
+                <td><strong>4. Loay Shaaban Ibrahim El-Afifi Abou-Youssef</strong></td>
+              </tr>
+              <tr>
+                <td><strong>5. Mohamed Ahmed Mohamed Ibrahim Fathy</strong></td>
+              </tr>
+              <tr>
+                <td><strong>6. Mostafa Reda El-Laithy El-Mashad</strong></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="report-footer">
+      <span>CS414 - Introduction to Data Science • Tanta University (2026-2027)</span>
+      <span>Weather data by Open-Meteo.com • Flight records by U.S. DOT BTS</span>
+    </footer>
+  </div>
+
+
+</body></html>
