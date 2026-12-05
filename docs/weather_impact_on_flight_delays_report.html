@@ -1,12 +1,12 @@
 <!DOCTYPE html>
-<html lang="en"><head>
-<meta http-equiv="content-type" content="text/html; charset=UTF-8">
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Weather Impact on Flight Delays — CS414 Technical Report</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com/">
-  <link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin="">
-  <link href="Weather%20Impact%20on%20Flight%20Delays%20%E2%80%94%20CS414%20Technical%20Report_files/css2_l1CI.css" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Merriweather:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
   <style>
     :root {
       --navy-950: #071930;
@@ -859,11 +859,11 @@
         <a href="#sec2">2. Scope</a>
         <a href="#sec3">3. Prep</a>
         <a href="#sec4">4. Results</a>
-        <a href="#sec5">5. Airports &amp; Hours</a>
+        <a href="#sec5">5. Airports & Hours</a>
         <a href="#sec6">6. Weather Cat.</a>
         <a href="#sec7">7. Variables</a>
         <a href="#sec8">8. Discussion</a>
-        <a href="#sec9">9. Ethics &amp; Team</a>
+        <a href="#sec9">9. Ethics & Team</a>
         <button class="btn-print" onclick="window.print()">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 6 2 18 2 18 9"></polyline><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path><rect x="6" y="14" width="12" height="8"></rect></svg>
           Print / Save PDF
@@ -878,7 +878,7 @@
     <!-- Cover Header -->
     <header class="cover-header">
       <div class="institution-tag">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M22 10v6M2 10l10-5 10 5-10 5z"></path><path d="M6 12v5c3 3 9 3 12 0v-5"></path></svg>
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
         Tanta University • CS414 - Introduction to Data Science
       </div>
       <h1 class="cover-title">WEATHER IMPACT ON FLIGHT DELAYS</h1>
@@ -903,7 +903,8 @@
         </div>
         <div class="meta-item">
           <span class="meta-label">Instructor</span>
-          <span class="meta-value">[Add instructor name]</span>
+          <span class="meta-value">Rahma Osama</span>
+
         </div>
         <div class="meta-item">
           <span class="meta-label">Data Sources</span>
@@ -951,7 +952,7 @@
       <section id="abstract">
         <div class="abstract-card">
           <div class="abstract-label">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line></svg>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
             Abstract
           </div>
           <p>This project examines whether weather conditions at a departure airport are associated with a higher chance of a flight departure delay of 15 minutes or more. The study combines flight records from the US Department of Transportation Bureau of Transportation Statistics (BTS) with hourly historical weather data from Open-Meteo. The study covers January and February 2024 and includes seven US airports: ATL, ORD, DFW, DEN, LAX, JFK, and SEA.</p>
@@ -995,7 +996,7 @@
         <h3>1.1 Research question</h3>
         <div class="callout callout-research">
           <div class="callout-title">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="12" cy="12" r="10"></circle><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
             Main research question
           </div>
           <p>Are weather conditions at a departure airport associated with a higher probability of a flight departure delay of at least 15 minutes?</p>
@@ -1188,7 +1189,7 @@
 
         <div class="callout callout-success">
           <div class="callout-title">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"></polyline></svg>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"/></svg>
             Integration result
           </div>
           <p>All 247,750 operated flights matched an hourly weather record. The nine selected weather variables had no missing values after the merge. The temporary merge-audit fields were removed after validation.</p>
@@ -1249,23 +1250,23 @@
             <svg viewBox="0 0 760 275" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Departure Delay Distribution">
               <defs>
                 <linearGradient id="gradOnTime" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0%" stop-color="#1D4E89"></stop>
-                  <stop offset="100%" stop-color="#0B2545"></stop>
+                  <stop offset="0%" stop-color="#1D4E89"/>
+                  <stop offset="100%" stop-color="#0B2545"/>
                 </linearGradient>
                 <linearGradient id="gradDelayed" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0%" stop-color="#E66C37"></stop>
-                  <stop offset="100%" stop-color="#C83E3B"></stop>
+                  <stop offset="0%" stop-color="#E66C37"/>
+                  <stop offset="100%" stop-color="#C83E3B"/>
                 </linearGradient>
               </defs>
 
               <!-- Background Gridlines -->
               <g stroke="#E2E8F0" stroke-width="1" stroke-dasharray="4 4">
-                <line x1="88" y1="36" x2="720" y2="36"></line>
-                <line x1="88" y1="78" x2="720" y2="78"></line>
-                <line x1="88" y1="120" x2="720" y2="120"></line>
-                <line x1="88" y1="162" x2="720" y2="162"></line>
+                <line x1="88" y1="36" x2="720" y2="36"/>
+                <line x1="88" y1="78" x2="720" y2="78"/>
+                <line x1="88" y1="120" x2="720" y2="120"/>
+                <line x1="88" y1="162" x2="720" y2="162"/>
               </g>
-              <line x1="88" y1="204" x2="720" y2="204" stroke="#94A3B8" stroke-width="1.5"></line>
+              <line x1="88" y1="204" x2="720" y2="204" stroke="#94A3B8" stroke-width="1.5"/>
 
               <!-- Y-Axis Labels -->
               <g font-family="JetBrains Mono, monospace" font-size="11.5" fill="#64748B" text-anchor="end">
@@ -1280,22 +1281,22 @@
               <text x="24" y="120" font-family="Inter, sans-serif" font-size="12" font-weight="600" fill="#475569" text-anchor="middle" transform="rotate(-90 24 120)">Share of operated flights (%)</text>
 
               <!-- Bar 1: Not delayed (79.4% -> height = 166.7px from y=204 -> y=37.3) -->
-              <rect x="165" y="37.3" width="180" height="166.7" rx="8" fill="url(#gradOnTime)"></rect>
-              <rect x="165" y="196" width="180" height="8" fill="#0B2545"></rect>
+              <rect x="165" y="37.3" width="180" height="166.7" rx="8" fill="url(#gradOnTime)"/>
+              <rect x="165" y="196" width="180" height="8" fill="#0B2545"/>
               <!-- Callout Pill above Bar 1 -->
-              <rect x="180" y="6" width="150" height="25" rx="6" fill="#EFF6FF" stroke="#BFDBFE"></rect>
+              <rect x="180" y="6" width="150" height="25" rx="6" fill="#EFF6FF" stroke="#BFDBFE"/>
               <text x="255" y="22.5" font-family="Inter, sans-serif" font-size="12.5" font-weight="700" fill="#0B2545" text-anchor="middle">79.4% (196,706)</text>
 
               <!-- Bar 2: Delayed (20.6% -> height = 43.3px from y=204 -> y=160.7) -->
-              <rect x="455" y="160.7" width="180" height="43.3" rx="8" fill="url(#gradDelayed)"></rect>
-              <rect x="455" y="196" width="180" height="8" fill="#C83E3B"></rect>
+              <rect x="455" y="160.7" width="180" height="43.3" rx="8" fill="url(#gradDelayed)"/>
+              <rect x="455" y="196" width="180" height="8" fill="#C83E3B"/>
               <!-- Callout Pill above Bar 2 -->
-              <rect x="475" y="129" width="140" height="25" rx="6" fill="#FFF7ED" stroke="#FED7AA"></rect>
+              <rect x="475" y="129" width="140" height="25" rx="6" fill="#FFF7ED" stroke="#FED7AA"/>
               <text x="545" y="145.5" font-family="Inter, sans-serif" font-size="12.5" font-weight="700" fill="#C83E3B" text-anchor="middle">20.6% (51,044)</text>
 
               <!-- Ratio Note Callout -->
               <g transform="translate(455, 58)">
-                <rect x="0" y="0" width="180" height="52" rx="8" fill="#F8FAFC" stroke="#E2E8F0"></rect>
+                <rect x="0" y="0" width="180" height="52" rx="8" fill="#F8FAFC" stroke="#E2E8F0"/>
                 <text x="90" y="21" font-family="Inter, sans-serif" font-size="11.5" font-weight="700" fill="#334155" text-anchor="middle">~1 in 5 Operated Flights</text>
                 <text x="90" y="38" font-family="Inter, sans-serif" font-size="11" fill="#64748B" text-anchor="middle">Delayed by 15+ minutes</text>
               </g>
@@ -1321,7 +1322,7 @@
 
         <div class="callout callout-info">
           <div class="callout-title">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
             Missing-data decision
           </div>
           <p>Cancelled flights and cancellation codes were not imputed. These missing values are linked to flight status and should not be filled with estimated departure delays or cancellation reasons.</p>
@@ -1348,101 +1349,101 @@
             <svg viewBox="0 0 760 325" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Departure Delay Rate by Airport">
               <defs>
                 <linearGradient id="airportHigh" x1="0" y1="0" x2="1" y2="0">
-                  <stop offset="0%" stop-color="#1D4E89"></stop>
-                  <stop offset="100%" stop-color="#D95D39"></stop>
+                  <stop offset="0%" stop-color="#1D4E89"/>
+                  <stop offset="100%" stop-color="#D95D39"/>
                 </linearGradient>
                 <linearGradient id="airportMid" x1="0" y1="0" x2="1" y2="0">
-                  <stop offset="0%" stop-color="#1D4E89"></stop>
-                  <stop offset="100%" stop-color="#2B6CB0"></stop>
+                  <stop offset="0%" stop-color="#1D4E89"/>
+                  <stop offset="100%" stop-color="#2B6CB0"/>
                 </linearGradient>
                 <linearGradient id="airportLow" x1="0" y1="0" x2="1" y2="0">
-                  <stop offset="0%" stop-color="#0F766E"></stop>
-                  <stop offset="100%" stop-color="#14B8A6"></stop>
+                  <stop offset="0%" stop-color="#0F766E"/>
+                  <stop offset="100%" stop-color="#14B8A6"/>
                 </linearGradient>
               </defs>
 
               <!-- Plot area: x from 95 to 575 (width 480px represents 0% to 30% -> 16px per 1%) -->
               <!-- Gridlines -->
               <g stroke="#E2E8F0" stroke-width="1">
-                <line x1="95" y1="24" x2="95" y2="268"></line>
-                <line x1="175" y1="24" x2="175" y2="268" stroke-dasharray="4 4"></line>
-                <line x1="255" y1="24" x2="255" y2="268" stroke-dasharray="4 4"></line>
-                <line x1="335" y1="24" x2="335" y2="268" stroke-dasharray="4 4"></line>
-                <line x1="415" y1="24" x2="415" y2="268" stroke-dasharray="4 4"></line>
-                <line x1="495" y1="24" x2="495" y2="268" stroke-dasharray="4 4"></line>
-                <line x1="575" y1="24" x2="575" y2="268" stroke-dasharray="4 4"></line>
+                <line x1="95" y1="24" x2="95" y2="268"/>
+                <line x1="175" y1="24" x2="175" y2="268" stroke-dasharray="4 4"/>
+                <line x1="255" y1="24" x2="255" y2="268" stroke-dasharray="4 4"/>
+                <line x1="335" y1="24" x2="335" y2="268" stroke-dasharray="4 4"/>
+                <line x1="415" y1="24" x2="415" y2="268" stroke-dasharray="4 4"/>
+                <line x1="495" y1="24" x2="495" y2="268" stroke-dasharray="4 4"/>
+                <line x1="575" y1="24" x2="575" y2="268" stroke-dasharray="4 4"/>
               </g>
 
               <!-- Overall Average Reference Line at 20.6% -> x = 95 + 20.6 * 16 = 424.6 -->
-              <line x1="424.6" y1="18" x2="424.6" y2="268" stroke="#64748B" stroke-width="1.5" stroke-dasharray="5 3"></line>
-              <rect x="374" y="4" width="102" height="18" rx="4" fill="#F1F5F9" stroke="#CBD5E1"></rect>
+              <line x1="424.6" y1="18" x2="424.6" y2="268" stroke="#64748B" stroke-width="1.5" stroke-dasharray="5 3"/>
+              <rect x="374" y="4" width="102" height="18" rx="4" fill="#F1F5F9" stroke="#CBD5E1"/>
               <text x="425" y="16" font-family="Inter, sans-serif" font-size="10.5" font-weight="700" fill="#475569" text-anchor="middle">Overall Avg: 20.6%</text>
 
               <!-- Row 1: DEN 25.71% (n=43,924) -> w = 25.71 * 16 = 411.36 -->
               <g transform="translate(0, 32)">
-                <rect x="36" y="3" width="48" height="22" rx="5" fill="#FFF7ED" stroke="#FED7AA"></rect>
+                <rect x="36" y="3" width="48" height="22" rx="5" fill="#FFF7ED" stroke="#FED7AA"/>
                 <text x="60" y="18" font-family="JetBrains Mono, monospace" font-size="12.5" font-weight="700" fill="#C83E3B" text-anchor="middle">DEN</text>
-                <rect x="95" y="4" width="480" height="20" rx="5" fill="#F8FAFC"></rect>
-                <rect x="95" y="4" width="411.4" height="20" rx="5" fill="url(#airportHigh)"></rect>
+                <rect x="95" y="4" width="480" height="20" rx="5" fill="#F8FAFC"/>
+                <rect x="95" y="4" width="411.4" height="20" rx="5" fill="url(#airportHigh)"/>
                 <text x="586" y="18" font-family="Inter, sans-serif" font-size="12.5" font-weight="700" fill="#0F172A">25.71% <tspan font-weight="500" fill="#64748B">(n=43,924)</tspan></text>
               </g>
 
               <!-- Row 2: DFW 23.49% (n=45,572) -> w = 23.49 * 16 = 375.84 -->
               <g transform="translate(0, 66)">
-                <rect x="36" y="3" width="48" height="22" rx="5" fill="#EFF6FF" stroke="#BFDBFE"></rect>
+                <rect x="36" y="3" width="48" height="22" rx="5" fill="#EFF6FF" stroke="#BFDBFE"/>
                 <text x="60" y="18" font-family="JetBrains Mono, monospace" font-size="12.5" font-weight="700" fill="#1D4E89" text-anchor="middle">DFW</text>
-                <rect x="95" y="4" width="480" height="20" rx="5" fill="#F8FAFC"></rect>
-                <rect x="95" y="4" width="375.8" height="20" rx="5" fill="url(#airportMid)"></rect>
+                <rect x="95" y="4" width="480" height="20" rx="5" fill="#F8FAFC"/>
+                <rect x="95" y="4" width="375.8" height="20" rx="5" fill="url(#airportMid)"/>
                 <text x="586" y="18" font-family="Inter, sans-serif" font-size="12.5" font-weight="700" fill="#0F172A">23.49% <tspan font-weight="500" fill="#64748B">(n=45,572)</tspan></text>
               </g>
 
               <!-- Row 3: ORD 20.62% (n=38,399) -> w = 20.62 * 16 = 329.92 -->
               <g transform="translate(0, 100)">
-                <rect x="36" y="3" width="48" height="22" rx="5" fill="#EFF6FF" stroke="#BFDBFE"></rect>
+                <rect x="36" y="3" width="48" height="22" rx="5" fill="#EFF6FF" stroke="#BFDBFE"/>
                 <text x="60" y="18" font-family="JetBrains Mono, monospace" font-size="12.5" font-weight="700" fill="#1D4E89" text-anchor="middle">ORD</text>
-                <rect x="95" y="4" width="480" height="20" rx="5" fill="#F8FAFC"></rect>
-                <rect x="95" y="4" width="329.9" height="20" rx="5" fill="url(#airportMid)"></rect>
+                <rect x="95" y="4" width="480" height="20" rx="5" fill="#F8FAFC"/>
+                <rect x="95" y="4" width="329.9" height="20" rx="5" fill="url(#airportMid)"/>
                 <text x="586" y="18" font-family="Inter, sans-serif" font-size="12.5" font-weight="700" fill="#0F172A">20.62% <tspan font-weight="500" fill="#64748B">(n=38,399)</tspan></text>
               </g>
 
               <!-- Row 4: SEA 19.71% (n=21,855) -> w = 19.71 * 16 = 315.36 -->
               <g transform="translate(0, 134)">
-                <rect x="36" y="3" width="48" height="22" rx="5" fill="#F1F5F9" stroke="#CBD5E1"></rect>
+                <rect x="36" y="3" width="48" height="22" rx="5" fill="#F1F5F9" stroke="#CBD5E1"/>
                 <text x="60" y="18" font-family="JetBrains Mono, monospace" font-size="12.5" font-weight="700" fill="#334155" text-anchor="middle">SEA</text>
-                <rect x="95" y="4" width="480" height="20" rx="5" fill="#F8FAFC"></rect>
-                <rect x="95" y="4" width="315.4" height="20" rx="5" fill="url(#airportMid)"></rect>
+                <rect x="95" y="4" width="480" height="20" rx="5" fill="#F8FAFC"/>
+                <rect x="95" y="4" width="315.4" height="20" rx="5" fill="url(#airportMid)"/>
                 <text x="586" y="18" font-family="Inter, sans-serif" font-size="12.5" font-weight="700" fill="#0F172A">19.71% <tspan font-weight="500" fill="#64748B">(n=21,855)</tspan></text>
               </g>
 
               <!-- Row 5: JFK 18.85% (n=18,312) -> w = 18.85 * 16 = 301.6 -->
               <g transform="translate(0, 168)">
-                <rect x="36" y="3" width="48" height="22" rx="5" fill="#F1F5F9" stroke="#CBD5E1"></rect>
+                <rect x="36" y="3" width="48" height="22" rx="5" fill="#F1F5F9" stroke="#CBD5E1"/>
                 <text x="60" y="18" font-family="JetBrains Mono, monospace" font-size="12.5" font-weight="700" fill="#334155" text-anchor="middle">JFK</text>
-                <rect x="95" y="4" width="480" height="20" rx="5" fill="#F8FAFC"></rect>
-                <rect x="95" y="4" width="301.6" height="20" rx="5" fill="url(#airportMid)"></rect>
+                <rect x="95" y="4" width="480" height="20" rx="5" fill="#F8FAFC"/>
+                <rect x="95" y="4" width="301.6" height="20" rx="5" fill="url(#airportMid)"/>
                 <text x="586" y="18" font-family="Inter, sans-serif" font-size="12.5" font-weight="700" fill="#0F172A">18.85% <tspan font-weight="500" fill="#64748B">(n=18,312)</tspan></text>
               </g>
 
               <!-- Row 6: LAX 17.25% (n=28,845) -> w = 17.25 * 16 = 276.0 -->
               <g transform="translate(0, 202)">
-                <rect x="36" y="3" width="48" height="22" rx="5" fill="#F1F5F9" stroke="#CBD5E1"></rect>
+                <rect x="36" y="3" width="48" height="22" rx="5" fill="#F1F5F9" stroke="#CBD5E1"/>
                 <text x="60" y="18" font-family="JetBrains Mono, monospace" font-size="12.5" font-weight="700" fill="#334155" text-anchor="middle">LAX</text>
-                <rect x="95" y="4" width="480" height="20" rx="5" fill="#F8FAFC"></rect>
-                <rect x="95" y="4" width="276.0" height="20" rx="5" fill="url(#airportMid)"></rect>
+                <rect x="95" y="4" width="480" height="20" rx="5" fill="#F8FAFC"/>
+                <rect x="95" y="4" width="276.0" height="20" rx="5" fill="url(#airportMid)"/>
                 <text x="586" y="18" font-family="Inter, sans-serif" font-size="12.5" font-weight="700" fill="#0F172A">17.25% <tspan font-weight="500" fill="#64748B">(n=28,845)</tspan></text>
               </g>
 
               <!-- Row 7: ATL 16.51% (n=50,843) -> w = 16.51 * 16 = 264.16 -->
               <g transform="translate(0, 236)">
-                <rect x="36" y="3" width="48" height="22" rx="5" fill="#F0FDFA" stroke="#99F6E4"></rect>
+                <rect x="36" y="3" width="48" height="22" rx="5" fill="#F0FDFA" stroke="#99F6E4"/>
                 <text x="60" y="18" font-family="JetBrains Mono, monospace" font-size="12.5" font-weight="700" fill="#0F766E" text-anchor="middle">ATL</text>
-                <rect x="95" y="4" width="480" height="20" rx="5" fill="#F8FAFC"></rect>
-                <rect x="95" y="4" width="264.2" height="20" rx="5" fill="url(#airportLow)"></rect>
+                <rect x="95" y="4" width="480" height="20" rx="5" fill="#F8FAFC"/>
+                <rect x="95" y="4" width="264.2" height="20" rx="5" fill="url(#airportLow)"/>
                 <text x="586" y="18" font-family="Inter, sans-serif" font-size="12.5" font-weight="700" fill="#0F172A">16.51% <tspan font-weight="500" fill="#64748B">(n=50,843)</tspan></text>
               </g>
 
               <!-- X-Axis Baseline & Labels -->
-              <line x1="95" y1="268" x2="575" y2="268" stroke="#94A3B8" stroke-width="1.5"></line>
+              <line x1="95" y1="268" x2="575" y2="268" stroke="#94A3B8" stroke-width="1.5"/>
               <g font-family="JetBrains Mono, monospace" font-size="11.5" fill="#64748B" text-anchor="middle">
                 <text x="95" y="286">0%</text>
                 <text x="175" y="286">5%</text>
@@ -1475,8 +1476,8 @@
             <svg viewBox="0 0 760 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Departure Delay Rate by Local Hour">
               <defs>
                 <linearGradient id="hourlyArea" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0%" stop-color="#1D4E89" stop-opacity="0.24"></stop>
-                  <stop offset="100%" stop-color="#1D4E89" stop-opacity="0.01"></stop>
+                  <stop offset="0%" stop-color="#1D4E89" stop-opacity="0.24"/>
+                  <stop offset="100%" stop-color="#1D4E89" stop-opacity="0.01"/>
                 </linearGradient>
               </defs>
 
@@ -1485,18 +1486,18 @@
 
               <!-- Horizontal Gridlines -->
               <g stroke="#E2E8F0" stroke-width="1" stroke-dasharray="4 4">
-                <line x1="72" y1="32" x2="724" y2="32"></line>
-                <line x1="72" y1="98.7" x2="724" y2="98.7"></line>
-                <line x1="72" y1="165.3" x2="724" y2="165.3"></line>
+                <line x1="72" y1="32" x2="724" y2="32"/>
+                <line x1="72" y1="98.7" x2="724" y2="98.7"/>
+                <line x1="72" y1="165.3" x2="724" y2="165.3"/>
               </g>
-              <line x1="72" y1="232" x2="724" y2="232" stroke="#94A3B8" stroke-width="1.5"></line>
+              <line x1="72" y1="232" x2="724" y2="232" stroke="#94A3B8" stroke-width="1.5"/>
 
               <!-- Shaded Gap Zone for hours 02:00 - 04:00 (x from 115 to 200) -->
-              <rect x="114.5" y="32" width="85" height="200" fill="#F8FAFC" stroke="#E2E8F0" stroke-dasharray="3 3"></rect>
+              <rect x="114.5" y="32" width="85" height="200" fill="#F8FAFC" stroke="#E2E8F0" stroke-dasharray="3 3"/>
               <text x="157" y="130" font-family="Inter, sans-serif" font-size="10.5" font-weight="600" fill="#94A3B8" text-anchor="middle" transform="rotate(-90 157 130)">No departures (02–04)</text>
 
               <!-- Overall Mean Line 20.6% -> y = 232 - 20.6*6.667 = 94.7 -->
-              <line x1="72" y1="94.7" x2="724" y2="94.7" stroke="#94A3B8" stroke-width="1.2" stroke-dasharray="5 4"></line>
+              <line x1="72" y1="94.7" x2="724" y2="94.7" stroke="#94A3B8" stroke-width="1.2" stroke-dasharray="5 4"/>
               <text x="720" y="88" font-family="Inter, sans-serif" font-size="10.5" font-weight="600" fill="#64748B" text-anchor="end">Avg: 20.6%</text>
 
               <!-- Y-Axis Ticks -->
@@ -1511,8 +1512,8 @@
               <!-- Segment 1: Hours 0 (23.7%) and 1 (15.9%) -->
               <!-- h0: x=72, y=232 - 23.7*6.667 = 74.0 -->
               <!-- h1: x=100.3, y=232 - 15.9*6.667 = 126.0 -->
-              <polygon points="72,232 72,74.0 100.3,126.0 100.3,232" fill="url(#hourlyArea)"></polygon>
-              <polyline points="72,74.0 100.3,126.0" fill="none" stroke="#1D4E89" stroke-width="2.8" stroke-linecap="round"></polyline>
+              <polygon points="72,232 72,74.0 100.3,126.0 100.3,232" fill="url(#hourlyArea)"/>
+              <polyline points="72,74.0 100.3,126.0" fill="none" stroke="#1D4E89" stroke-width="2.8" stroke-linecap="round"/>
 
               <!-- Segment 2: Hours 5 to 23 -->
               <!-- Coordinates (x = 72 + h*28.348, y = 232 - rate*6.667):
@@ -1536,40 +1537,40 @@
                    h22: 695.7, 99.3 (19.9%)
                    h23: 724.0, 95.3 (20.5%)
               -->
-              <polygon points="213.7,232 213.7,182.1 242.1,179.3 270.4,160.7 298.8,140.7 327.1,113.3 355.5,104.0 383.8,92.7 412.2,94.0 440.5,84.7 468.9,76.0 497.2,71.3 525.6,74.0 553.9,63.3 582.3,55.3 610.6,53.3 639.0,51.1 667.3,90.0 695.7,99.3 724.0,95.3 724.0,232" fill="url(#hourlyArea)"></polygon>
-              <polyline points="213.7,182.1 242.1,179.3 270.4,160.7 298.8,140.7 327.1,113.3 355.5,104.0 383.8,92.7 412.2,94.0 440.5,84.7 468.9,76.0 497.2,71.3 525.6,74.0 553.9,63.3 582.3,55.3 610.6,53.3 639.0,51.1 667.3,90.0 695.7,99.3 724.0,95.3" fill="none" stroke="#1D4E89" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"></polyline>
+              <polygon points="213.7,232 213.7,182.1 242.1,179.3 270.4,160.7 298.8,140.7 327.1,113.3 355.5,104.0 383.8,92.7 412.2,94.0 440.5,84.7 468.9,76.0 497.2,71.3 525.6,74.0 553.9,63.3 582.3,55.3 610.6,53.3 639.0,51.1 667.3,90.0 695.7,99.3 724.0,95.3 724.0,232" fill="url(#hourlyArea)"/>
+              <polyline points="213.7,182.1 242.1,179.3 270.4,160.7 298.8,140.7 327.1,113.3 355.5,104.0 383.8,92.7 412.2,94.0 440.5,84.7 468.9,76.0 497.2,71.3 525.6,74.0 553.9,63.3 582.3,55.3 610.6,53.3 639.0,51.1 667.3,90.0 695.7,99.3 724.0,95.3" fill="none" stroke="#1D4E89" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
 
               <!-- Data Dots -->
               <g fill="#1D4E89" stroke="#FFFFFF" stroke-width="1.8">
-                <circle cx="72" cy="74.0" r="4.2"></circle>
-                <circle cx="100.3" cy="126.0" r="4.2"></circle>
-                <circle cx="242.1" cy="179.3" r="4.2"></circle>
-                <circle cx="270.4" cy="160.7" r="4.2"></circle>
-                <circle cx="298.8" cy="140.7" r="4.2"></circle>
-                <circle cx="327.1" cy="113.3" r="4.2"></circle>
-                <circle cx="355.5" cy="104.0" r="4.2"></circle>
-                <circle cx="383.8" cy="92.7" r="4.2"></circle>
-                <circle cx="412.2" cy="94.0" r="4.2"></circle>
-                <circle cx="440.5" cy="84.7" r="4.2"></circle>
-                <circle cx="468.9" cy="76.0" r="4.2"></circle>
-                <circle cx="497.2" cy="71.3" r="4.2"></circle>
-                <circle cx="525.6" cy="74.0" r="4.2"></circle>
-                <circle cx="553.9" cy="63.3" r="4.2"></circle>
-                <circle cx="582.3" cy="55.3" r="4.2"></circle>
-                <circle cx="610.6" cy="53.3" r="4.2"></circle>
-                <circle cx="667.3" cy="90.0" r="4.2"></circle>
-                <circle cx="695.7" cy="99.3" r="4.2"></circle>
-                <circle cx="724.0" cy="95.3" r="4.2"></circle>
+                <circle cx="72" cy="74.0" r="4.2"/>
+                <circle cx="100.3" cy="126.0" r="4.2"/>
+                <circle cx="242.1" cy="179.3" r="4.2"/>
+                <circle cx="270.4" cy="160.7" r="4.2"/>
+                <circle cx="298.8" cy="140.7" r="4.2"/>
+                <circle cx="327.1" cy="113.3" r="4.2"/>
+                <circle cx="355.5" cy="104.0" r="4.2"/>
+                <circle cx="383.8" cy="92.7" r="4.2"/>
+                <circle cx="412.2" cy="94.0" r="4.2"/>
+                <circle cx="440.5" cy="84.7" r="4.2"/>
+                <circle cx="468.9" cy="76.0" r="4.2"/>
+                <circle cx="497.2" cy="71.3" r="4.2"/>
+                <circle cx="525.6" cy="74.0" r="4.2"/>
+                <circle cx="553.9" cy="63.3" r="4.2"/>
+                <circle cx="582.3" cy="55.3" r="4.2"/>
+                <circle cx="610.6" cy="53.3" r="4.2"/>
+                <circle cx="667.3" cy="90.0" r="4.2"/>
+                <circle cx="695.7" cy="99.3" r="4.2"/>
+                <circle cx="724.0" cy="95.3" r="4.2"/>
               </g>
 
               <!-- Highlighted Low Point (05:00 -> 7.48%) -->
-              <circle cx="213.7" cy="182.1" r="6" fill="#0D9488" stroke="#FFFFFF" stroke-width="2"></circle>
-              <rect x="174" y="193" width="84" height="22" rx="5" fill="#F0FDFA" stroke="#99F6E4"></rect>
+              <circle cx="213.7" cy="182.1" r="6" fill="#0D9488" stroke="#FFFFFF" stroke-width="2"/>
+              <rect x="174" y="193" width="84" height="22" rx="5" fill="#F0FDFA" stroke="#99F6E4"/>
               <text x="216" y="207.5" font-family="Inter, sans-serif" font-size="11" font-weight="700" fill="#0F766E" text-anchor="middle">05:00: 7.48%</text>
 
               <!-- Highlighted Peak Point (20:00 -> 27.13%) -->
-              <circle cx="639.0" cy="51.1" r="6" fill="#C83E3B" stroke="#FFFFFF" stroke-width="2"></circle>
-              <rect x="588" y="21" width="102" height="22" rx="5" fill="#FFF7ED" stroke="#FED7AA"></rect>
+              <circle cx="639.0" cy="51.1" r="6" fill="#C83E3B" stroke="#FFFFFF" stroke-width="2"/>
+              <rect x="588" y="21" width="102" height="22" rx="5" fill="#FFF7ED" stroke="#FED7AA"/>
               <text x="639" y="35.5" font-family="Inter, sans-serif" font-size="11" font-weight="700" fill="#C83E3B" text-anchor="middle">20:00: 27.13%</text>
 
               <!-- X-Axis Hour Labels (0 to 23) -->
@@ -1680,68 +1681,68 @@
             <svg viewBox="0 0 760 295" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Departure Delay Rate by Weather Category">
               <!-- Plot box: x from 195 to 575 (width 380px represents 0% to 50% -> 7.6px per 1%) -->
               <g stroke="#E2E8F0" stroke-width="1">
-                <line x1="195" y1="22" x2="195" y2="236"></line>
-                <line x1="271" y1="22" x2="271" y2="236" stroke-dasharray="4 4"></line>
-                <line x1="347" y1="22" x2="347" y2="236" stroke-dasharray="4 4"></line>
-                <line x1="423" y1="22" x2="423" y2="236" stroke-dasharray="4 4"></line>
-                <line x1="499" y1="22" x2="499" y2="236" stroke-dasharray="4 4"></line>
-                <line x1="575" y1="22" x2="575" y2="236" stroke-dasharray="4 4"></line>
+                <line x1="195" y1="22" x2="195" y2="236"/>
+                <line x1="271" y1="22" x2="271" y2="236" stroke-dasharray="4 4"/>
+                <line x1="347" y1="22" x2="347" y2="236" stroke-dasharray="4 4"/>
+                <line x1="423" y1="22" x2="423" y2="236" stroke-dasharray="4 4"/>
+                <line x1="499" y1="22" x2="499" y2="236" stroke-dasharray="4 4"/>
+                <line x1="575" y1="22" x2="575" y2="236" stroke-dasharray="4 4"/>
               </g>
 
               <!-- Overall Mean Line 20.6% -> x = 195 + 20.6 * 7.6 = 351.56 -->
-              <line x1="351.6" y1="16" x2="351.6" y2="236" stroke="#64748B" stroke-width="1.4" stroke-dasharray="5 3"></line>
+              <line x1="351.6" y1="16" x2="351.6" y2="236" stroke="#64748B" stroke-width="1.4" stroke-dasharray="5 3"/>
               <text x="351.6" y="12" font-family="Inter, sans-serif" font-size="10.5" font-weight="700" fill="#64748B" text-anchor="middle">Overall Avg: 20.6%</text>
 
               <!-- 1. Snow: 44.63% (n=6,579) -> w = 44.63 * 7.6 = 339.19 -->
               <g transform="translate(0, 28)">
                 <text x="183" y="18" font-family="Inter, sans-serif" font-size="12.5" font-weight="700" fill="#0F172A" text-anchor="end">Snow</text>
-                <rect x="195" y="4" width="380" height="20" rx="5" fill="#F8FAFC"></rect>
-                <rect x="195" y="4" width="339.2" height="20" rx="5" fill="#C83E3B"></rect>
+                <rect x="195" y="4" width="380" height="20" rx="5" fill="#F8FAFC"/>
+                <rect x="195" y="4" width="339.2" height="20" rx="5" fill="#C83E3B"/>
                 <text x="586" y="18" font-family="Inter, sans-serif" font-size="12.5" font-weight="700" fill="#C83E3B">44.63% <tspan font-weight="500" fill="#64748B">(n=6,579)</tspan></text>
               </g>
 
               <!-- 2. Rain: 30.34% (n=6,629) -> w = 30.34 * 7.6 = 230.58 -->
               <g transform="translate(0, 62)">
                 <text x="183" y="18" font-family="Inter, sans-serif" font-size="12.5" font-weight="700" fill="#0F172A" text-anchor="end">Rain</text>
-                <rect x="195" y="4" width="380" height="20" rx="5" fill="#F8FAFC"></rect>
-                <rect x="195" y="4" width="230.6" height="20" rx="5" fill="#E66C37"></rect>
+                <rect x="195" y="4" width="380" height="20" rx="5" fill="#F8FAFC"/>
+                <rect x="195" y="4" width="230.6" height="20" rx="5" fill="#E66C37"/>
                 <text x="586" y="18" font-family="Inter, sans-serif" font-size="12.5" font-weight="700" fill="#D95D39">30.34% <tspan font-weight="500" fill="#64748B">(n=6,629)</tspan></text>
               </g>
 
               <!-- 3. Drizzle: 22.09% (n=23,033) -> w = 22.09 * 7.6 = 167.88 -->
               <g transform="translate(0, 96)">
                 <text x="183" y="18" font-family="Inter, sans-serif" font-size="12.5" font-weight="600" fill="#334155" text-anchor="end">Drizzle</text>
-                <rect x="195" y="4" width="380" height="20" rx="5" fill="#F8FAFC"></rect>
-                <rect x="195" y="4" width="167.9" height="20" rx="5" fill="#1D4E89"></rect>
+                <rect x="195" y="4" width="380" height="20" rx="5" fill="#F8FAFC"/>
+                <rect x="195" y="4" width="167.9" height="20" rx="5" fill="#1D4E89"/>
                 <text x="586" y="18" font-family="Inter, sans-serif" font-size="12.5" font-weight="700" fill="#0F172A">22.09% <tspan font-weight="500" fill="#64748B">(n=23,033)</tspan></text>
               </g>
 
               <!-- 4. Mainly clear / partly cloudy: 20.51% (n=36,953) -> w = 20.51 * 7.6 = 155.88 -->
               <g transform="translate(0, 130)">
                 <text x="183" y="18" font-family="Inter, sans-serif" font-size="12" font-weight="600" fill="#334155" text-anchor="end">Mainly clear / partly cloudy</text>
-                <rect x="195" y="4" width="380" height="20" rx="5" fill="#F8FAFC"></rect>
-                <rect x="195" y="4" width="155.9" height="20" rx="5" fill="#2B6CB0"></rect>
+                <rect x="195" y="4" width="380" height="20" rx="5" fill="#F8FAFC"/>
+                <rect x="195" y="4" width="155.9" height="20" rx="5" fill="#2B6CB0"/>
                 <text x="586" y="18" font-family="Inter, sans-serif" font-size="12.5" font-weight="700" fill="#0F172A">20.51% <tspan font-weight="500" fill="#64748B">(n=36,953)</tspan></text>
               </g>
 
               <!-- 5. Overcast: 19.65% (n=88,797) -> w = 19.65 * 7.6 = 149.34 -->
               <g transform="translate(0, 164)">
                 <text x="183" y="18" font-family="Inter, sans-serif" font-size="12.5" font-weight="600" fill="#334155" text-anchor="end">Overcast</text>
-                <rect x="195" y="4" width="380" height="20" rx="5" fill="#F8FAFC"></rect>
-                <rect x="195" y="4" width="149.3" height="20" rx="5" fill="#3B82F6"></rect>
+                <rect x="195" y="4" width="380" height="20" rx="5" fill="#F8FAFC"/>
+                <rect x="195" y="4" width="149.3" height="20" rx="5" fill="#3B82F6"/>
                 <text x="586" y="18" font-family="Inter, sans-serif" font-size="12.5" font-weight="700" fill="#0F172A">19.65% <tspan font-weight="500" fill="#64748B">(n=88,797)</tspan></text>
               </g>
 
               <!-- 6. Clear sky: 18.64% (n=85,759) -> w = 18.64 * 7.6 = 141.66 -->
               <g transform="translate(0, 198)">
                 <text x="183" y="18" font-family="Inter, sans-serif" font-size="12.5" font-weight="600" fill="#0F766E" text-anchor="end">Clear sky</text>
-                <rect x="195" y="4" width="380" height="20" rx="5" fill="#F8FAFC"></rect>
-                <rect x="195" y="4" width="141.7" height="20" rx="5" fill="#0D9488"></rect>
+                <rect x="195" y="4" width="380" height="20" rx="5" fill="#F8FAFC"/>
+                <rect x="195" y="4" width="141.7" height="20" rx="5" fill="#0D9488"/>
                 <text x="586" y="18" font-family="Inter, sans-serif" font-size="12.5" font-weight="700" fill="#0F766E">18.64% <tspan font-weight="500" fill="#64748B">(n=85,759)</tspan></text>
               </g>
 
               <!-- X-Axis Baseline & Labels -->
-              <line x1="195" y1="236" x2="575" y2="236" stroke="#94A3B8" stroke-width="1.5"></line>
+              <line x1="195" y1="236" x2="575" y2="236" stroke="#94A3B8" stroke-width="1.5"/>
               <g font-family="JetBrains Mono, monospace" font-size="11.5" fill="#64748B" text-anchor="middle">
                 <text x="195" y="254">0%</text>
                 <text x="271" y="254">10%</text>
@@ -1914,24 +1915,24 @@
             <svg viewBox="0 0 760 270" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Flights with Positive Preceding-Hour Precipitation">
               <defs>
                 <linearGradient id="precipLow" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0%" stop-color="#2B6CB0"></stop>
-                  <stop offset="100%" stop-color="#1D4E89"></stop>
+                  <stop offset="0%" stop-color="#2B6CB0"/>
+                  <stop offset="100%" stop-color="#1D4E89"/>
                 </linearGradient>
                 <linearGradient id="precipHigh" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0%" stop-color="#E66C37"></stop>
-                  <stop offset="100%" stop-color="#C83E3B"></stop>
+                  <stop offset="0%" stop-color="#E66C37"/>
+                  <stop offset="100%" stop-color="#C83E3B"/>
                 </linearGradient>
               </defs>
 
               <!-- Y-axis: y from 36 (25%) to 204 (0%) -> 168px for 25% -> 6.72px per 1% -->
               <g stroke="#E2E8F0" stroke-width="1" stroke-dasharray="4 4">
-                <line x1="88" y1="36" x2="720" y2="36"></line>
-                <line x1="88" y1="69.6" x2="720" y2="69.6"></line>
-                <line x1="88" y1="103.2" x2="720" y2="103.2"></line>
-                <line x1="88" y1="136.8" x2="720" y2="136.8"></line>
-                <line x1="88" y1="170.4" x2="720" y2="170.4"></line>
+                <line x1="88" y1="36" x2="720" y2="36"/>
+                <line x1="88" y1="69.6" x2="720" y2="69.6"/>
+                <line x1="88" y1="103.2" x2="720" y2="103.2"/>
+                <line x1="88" y1="136.8" x2="720" y2="136.8"/>
+                <line x1="88" y1="170.4" x2="720" y2="170.4"/>
               </g>
-              <line x1="88" y1="204" x2="720" y2="204" stroke="#94A3B8" stroke-width="1.5"></line>
+              <line x1="88" y1="204" x2="720" y2="204" stroke="#94A3B8" stroke-width="1.5"/>
 
               <!-- Y-Axis Ticks -->
               <g font-family="JetBrains Mono, monospace" font-size="11.5" fill="#64748B" text-anchor="end">
@@ -1945,20 +1946,20 @@
               <text x="24" y="120" font-family="Inter, sans-serif" font-size="12" font-weight="600" fill="#475569" text-anchor="middle" transform="rotate(-90 24 120)">Share of flights (%)</text>
 
               <!-- Bar 1: Not delayed 13.31% -> height = 13.31 * 6.72 = 89.44px -> y = 114.56 -->
-              <rect x="165" y="114.6" width="180" height="89.4" rx="8" fill="url(#precipLow)"></rect>
-              <rect x="165" y="196" width="180" height="8" fill="#1D4E89"></rect>
-              <rect x="182" y="83" width="146" height="25" rx="6" fill="#EFF6FF" stroke="#BFDBFE"></rect>
+              <rect x="165" y="114.6" width="180" height="89.4" rx="8" fill="url(#precipLow)"/>
+              <rect x="165" y="196" width="180" height="8" fill="#1D4E89"/>
+              <rect x="182" y="83" width="146" height="25" rx="6" fill="#EFF6FF" stroke="#BFDBFE"/>
               <text x="255" y="99.5" font-family="Inter, sans-serif" font-size="12.5" font-weight="700" fill="#1D4E89" text-anchor="middle">13.31% (26,189)</text>
 
               <!-- Bar 2: Delayed (15+ min) 19.62% -> height = 19.62 * 6.72 = 131.85px -> y = 72.15 -->
-              <rect x="455" y="72.2" width="180" height="131.8" rx="8" fill="url(#precipHigh)"></rect>
-              <rect x="455" y="196" width="180" height="8" fill="#C83E3B"></rect>
-              <rect x="472" y="40" width="146" height="25" rx="6" fill="#FFF7ED" stroke="#FED7AA"></rect>
+              <rect x="455" y="72.2" width="180" height="131.8" rx="8" fill="url(#precipHigh)"/>
+              <rect x="455" y="196" width="180" height="8" fill="#C83E3B"/>
+              <rect x="472" y="40" width="146" height="25" rx="6" fill="#FFF7ED" stroke="#FED7AA"/>
               <text x="545" y="56.5" font-family="Inter, sans-serif" font-size="12.5" font-weight="700" fill="#C83E3B" text-anchor="middle">19.62% (10,013)</text>
 
               <!-- Difference Callout Badge -->
               <g transform="translate(358, 94)">
-                <rect x="0" y="0" width="84" height="36" rx="7" fill="#F8FAFC" stroke="#CBD5E1"></rect>
+                <rect x="0" y="0" width="84" height="36" rx="7" fill="#F8FAFC" stroke="#CBD5E1"/>
                 <text x="42" y="15" font-family="Inter, sans-serif" font-size="11" font-weight="700" fill="#0F172A" text-anchor="middle">+6.31 pp</text>
                 <text x="42" y="29" font-family="Inter, sans-serif" font-size="10" fill="#64748B" text-anchor="middle">higher share</text>
               </g>
@@ -2008,7 +2009,7 @@
 
         <div class="callout callout-warning">
           <div class="callout-title">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
             Course requirement still to address
           </div>
           <p>The course brief asks for a comparison of at least two imputation methods on a variable with genuine missing values. This comparison has not been completed in the current two-source workflow. A suitable additional variable/source or instructor-approved alternative is still needed before claiming full compliance.</p>
@@ -2085,5 +2086,5 @@
     </footer>
   </div>
 
-
-</body></html>
+</body>
+</html>
